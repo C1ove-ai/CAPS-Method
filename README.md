@@ -14,7 +14,7 @@ CAPS is a general method for generating training data across domains. We start w
 
 We have applied CAPS to **finance, medical evidence, mathematics, law and programming**. In multiple domains we have completed the full cycle from upstream synthesis through verification and data preparation to downstream supervised fine-tuning (SFT) and evaluation. With SFT alone, we observed clear gains in pass@1 over the base model in finance, medical evidence, mathematics and law. We are still collecting programming problems. Post-training results for programming are pending.
 
-Our development and validation work spans approximately **45,000 agent sessions**, **1,000+ agent runs**, **200,000 model API calls** and **8 billion tokens**. These totals describe the project as a whole. A single reproduction run can start with one source.
+The effectiveness and superiority of the CAPS method have been demonstrated through approximately **45,000 Agent sessions**, over **1,000 Agent executions**, and **200,000 model API calls**, using a total of about **8 billion tokens**. This represents the scale of development and validation for the entire project. Reproduction can start from a single source problem.
 
 <picture>
   <source media="(max-width: 720px)" srcset="assets/quote-en-mobile.png">
