@@ -1,0 +1,102 @@
+<div align="center">
+
+# CAPS
+
+**Capability-oriented Augmentation and Perturbation for Synthetic Supervision**
+
+**English**　<a href="README.zh-CN.md"><kbd> 🌐 简体中文 </kbd></a>　<a href="https://huggingface.co/datasets/jerogo/CAPS"><kbd> 🤗 Hugging Face · Dataset ↗ </kbd></a>
+
+</div>
+
+## Why CAPS
+
+CAPS is a general method for generating training data across domains. We start with a problem a model can solve and ask which assumption makes the solution easy. We then build a family of problems that test when the same strategy works, when it fails, and what the solver must do differently.
+
+We have applied CAPS to **finance, medical evidence, mathematics, law and programming**. In multiple domains we have completed the full cycle from upstream synthesis through verification and data preparation to downstream supervised fine-tuning (SFT) and evaluation. With SFT alone, we observed clear gains in pass@1 over the base model in finance, medical evidence, mathematics and law. We are still collecting programming problems. Post-training results for programming are pending.
+
+Our development and validation work spans approximately **45,000 agent sessions**, **1,000+ agent runs**, **200,000 model API calls** and **8 billion tokens**. These totals describe the project as a whole. A single reproduction run can start with one source.
+
+> “Give someone a fish and you feed them for a day. Teach them to fish and you feed them for a lifetime.”
+>
+> We expect individual datasets to become easier and cheaper to produce. We see lasting value in a rigorously tested method that researchers can use to keep generating high-quality data across domains.
+
+This repository contains the method. Once we finish collecting the programming tasks and the remaining child problems, we plan to release **more than 20,000 synthetic examples** free of charge for research on Hugging Face. The linked dataset card tracks the release.
+
+## One source, two decisions
+
+A rectangular mat measures 6 m by 4 m. Its perimeter is 20 m. A solver can count every edge and get the right answer.
+
+| Stage | What the solver sees | What the answer reveals |
+| --- | --- | --- |
+| **Capability Expansion (CE)** | A 9 × 7 m mat and an 8 × 5 m mat lie side by side, with their bottom edges aligned. How much tape covers the outside boundary? | Adding the perimeters gives 58 m. The 5 m seam is counted twice, so the boundary is **48 m**. The solver must distinguish exposed edges from internal ones. |
+| **Conditional Fuzzing (CF)** | Raise the smaller mat by 4 m along the same shared line. Keep everything else fixed. | Subtracting the smaller mat’s full height twice still gives 48 m. The shared interval now runs from 4 m to 7 m. Only 3 m is hidden on each side, so the answer is **52 m**. |
+
+CE retains a source inference and adds one necessary decision. CF changes one condition of a verified parent. Before writing a child, the author records the expected change in the answer, an invariant, a new evidence requirement, or a change in whether the problem can be solved uniquely.
+
+Both strategies must succeed on the preceding task. On the new task only the corrected strategy may succeed, and the first meaningful difference must occur at the intended decision. A blind solution, anonymous grading and separate review check each version. Only admitted parents can produce children. The [Skill](skills/caps/SKILL.md) describes the checks, and the [shared implementation](caps/pipeline.py) applies them.
+
+## Run CAPS
+
+Use Python 3.10 or later from the repository root. Both versions use only the standard library. Run the offline tests with `python -B -m unittest`.
+
+| Version | Who coordinates the work | Start here |
+| --- | --- | --- |
+| **Agent** | A Skill guides agents in separate contexts. A local session validates each handoff. | [SKILL.md](skills/caps/SKILL.md) · [agent.py](agent.py) |
+| **API** | Python sends role-specific prompts to an author and a reviewer through a Chat Completions compatible service. | [api.py](api.py) · [prompts](caps/prompts.py) |
+
+### Agent version
+
+Load the [CAPS Skill](skills/caps/SKILL.md) in your agent host. Start a one-parent, one-child session with the built-in geometry problem.
+
+```sh
+python agent.py init demo 1 --output runs/agent
+```
+
+The command prints the path to a task packet. Give just that packet to a fresh worker. Save its response as `reply.json` with the packet’s `request_id` and an `items` array matching the requested fields. Submit each response until the command returns a summary.
+
+```sh
+python agent.py step runs/agent --reply reply.json
+```
+
+Omit `--reply` to recover the current packet. Once complete, verify all handoffs with `python agent.py step runs/agent --replay`. The local runner makes no model calls. The agent host provides the workers and their isolation.
+
+### API version
+
+Preview the first design request and the expected number of calls offline.
+
+```sh
+python api.py demo 1 writer reviewer --parents 1 --children 1 --dry-run
+```
+
+For a live run, supply the versioned service endpoint and access token through the local environment variables `CAPS_ENDPOINT` and `CAPS_TOKEN`. The client appends `/chat/completions`. A separate reviewer can use `CAPS_REVIEW_ENDPOINT` and `CAPS_REVIEW_TOKEN`. A different remote endpoint requires its own token. Replace `writer` and `reviewer` with the corresponding model identifiers.
+
+```sh
+python api.py demo 1 writer reviewer --parents 1 --children 1 --max-calls 20 --output runs/api
+```
+
+This command sends source material to the configured service and may incur charges. A first-pass run takes 15 calls if all checks pass. The API defaults to eight parents and eight children per admitted parent, or 435 calls per source if every first draft passes. Set `--children 0` for CE alone. Retries, revisions and adjudication count toward the call limit.
+
+Repeat the same command to resume. Add `--replay` to verify the saved responses offline. A request without a recorded response stops the run to avoid accidental resubmission. Keep the run directory private.
+
+## Bring your own sources
+
+Replace `demo` with a UTF-8 JSON or JSONL file and set the next argument to the number of sources. A minimal training record looks like this.
+
+```json
+{"source_id":"s1","domain":"math","split":"train","question":"A square has area 36 square metres. Find its perimeter and justify the answer.","official_answer":"24 m"}
+```
+
+Only `source_id` and `question` are required. Optional fields include `domain`, `split`, `materials`, `official_answer` and `version`. Add `--holdout held.jsonl` to screen against held-out questions and source IDs. Reserve whole source families before generation. Text matching can miss paraphrases. Use only material that you have permission to process.
+
+| Output | Contents |
+| --- | --- |
+| `public.jsonl` | Task identifiers and student-facing questions |
+| `accepted.jsonl` | Admitted questions, answers, source lineage and verification references |
+| `decisions.jsonl` | Individual attempts, checks and outcomes |
+| `summary.json` | First drafts, revisions, admissions, unfilled slots and technical failures |
+
+After replay, run `python export.py runs/api runs/train.jsonl` or use `runs/agent` as the input directory. The exporter checks the admission records and writes user–assistant pairs only for roots explicitly marked `train`. The built-in demo uses the development split and therefore exports zero training examples.
+
+## Evaluation scope
+
+The published workflow reproduces generation, filtering and training-data export. It does not bundle checkpoints, training corpora or benchmark runners. The project experiments used different source counts and evaluation procedures. Finance and law used the evaluation sets for checkpoint selection. The mathematics comparison also includes differences in decoding. Programming tasks here use written traces and proofs. The runner never executes submitted programs. Independent contexts can still share model errors, so review domain-specific evidence before training.
