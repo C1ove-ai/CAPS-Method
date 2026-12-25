@@ -3,6 +3,7 @@
 # CAPS
 
 **Capability-oriented Augmentation and Perturbation for Synthetic Supervision**
+
 Design for capability. Generate with purpose. Verify what each problem demands.
 **English**　<a href="README.zh-CN.md"><kbd> 🌐 简体中文 </kbd></a>　<a href="https://huggingface.co/datasets/jerogo/CAPS"><kbd> 🤗 Hugging Face · Dataset ↗ </kbd></a>
 
@@ -10,7 +11,7 @@ Design for capability. Generate with purpose. Verify what each problem demands.
 
 ## Why CAPS
 
-**CAPS is a general, capability-oriented framework for generating synthetic training data across domains.** Its central idea is to design problems around the reasoning capabilities we want models to acquire, and explicitly verify that each new problem requires the intended capability.
+**CAPS is a general, capability-oriented framework for generating synthetic training data across domains.** Its central idea is to design problems around the reasoning capabilities we want models to acquire, and explicitly verify that each new problem requires the intended capability.🚀
 
 CAPS builds structured families of problems through two complementary stages. **Capability Expansion (CE)** preserves essential reasoning from a source problem while introducing a new decision the solver must make. **Conditional Fuzzing (CF)** systematically varies individual conditions to explore the boundaries of the acquired reasoning strategy.
 
