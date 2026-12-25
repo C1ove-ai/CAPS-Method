@@ -41,12 +41,24 @@ CE 保留源题中的一个推理步骤，并加入一项必须完成的新判�
 
 | 版本 | 如何分工 | 入口 |
 | --- | --- | --- |
-| **Agent 版** | Skill 指导不同上下文中的 Agent 分工，本地程序逐步核验交接结果。 | [SKILL.md](skills/caps/SKILL.md) · [agent.py](agent.py) |
+| **Agent 版** | Skill 指导不同上下文中的 Agent 分工，本地程序逐步核验交接结果。 | [caps-problem-setter](skills/caps-problem-setter/SKILL.md) · [agent.py](agent.py) |
 | **API 版** | Python 按角色发送提示词，通过兼容 Chat Completions 的服务调用出题模型和审核模型。 | [api.py](api.py) · [提示词](caps/prompts.py) |
 
 ### Agent 版
 
-在 Agent 环境中加载 [CAPS Skill](skills/caps/SKILL.md)，用内置几何题启动一母一子的任务。
+直接加载我们实际使用的[出题 Skill（caps-problem-setter）](skills/caps-problem-setter/SKILL.md)。其中包含[同源多题设计](skills/caps-problem-setter/references/sibling-generation.md)、[准入台账](skills/caps-problem-setter/references/run-record.md)、[完整母子题实例](skills/caps-problem-setter/references/worked-family.md)、[源题双策略前置核验](skills/caps-problem-setter/references/ce-preflight.md)和[专项能力配对](skills/caps-problem-setter/references/capability-pairs.md)。普通 CE 和 CF 还可选用[本地运行器](skills/caps/SKILL.md)管理交接和回放。
+
+原 Skill 整批默认每源 8 道母题，每道准入母题再派生 8 道子题。运行器的小规模示例默认一母一子，完整规模加 `--parents 8 --children 8`。原版检查器的测试命令为 `python -B -m unittest discover -s skills/caps-problem-setter/scripts`。
+
+**先离线跑完一个题族。** [完整示例](skills/caps/references/worked-family.md)演示一母一子的 15 次交接，再用三个有意设置的反例解释拒收原因。演练使用预设回复，调用实际的准入判定程序。
+
+```sh
+python skills/caps/scripts/rehearse.py
+```
+
+使用自己的源题时，可查阅[角色交接与记录](skills/caps/references/handoffs.md)、[母题设计](skills/caps/references/expansion.md)、[子题变异](skills/caps/references/conditional-fuzzing.md)、[验收与返修](skills/caps/references/verification.md)和[五域核查指南](skills/caps/references/domains.md)。已有会话请在创建时使用的代码版本中续跑。
+
+使用本地运行器时，用内置几何题启动一母一子的任务。
 
 ```sh
 python agent.py init demo 1 --output runs/agent

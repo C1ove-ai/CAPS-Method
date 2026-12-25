@@ -6,10 +6,26 @@ import threading
 from pathlib import Path
 
 from caps.client import exclusive
-from caps.common import CHANGES, TYPES, encode, implementation, need, sha, text
+from caps.common import ROOT, CHANGES, TYPES, encode, implementation, need, sha, text
 from caps.datasets import load
 from caps.pipeline import freeze, run
 from caps.prompts import AUTHOR, DOMAINS, SYSTEM, field_types, parse
+
+
+def skill_version():
+    skills = ROOT / "skills"
+    guides = sorted(
+        [
+            *(skills / "caps/references").glob("*.md"),
+            *(skills / "caps-problem-setter").rglob("*.md"),
+        ]
+    )
+    return sha(
+        [
+            implementation("agent"),
+            [(p.relative_to(skills).as_posix(), p.read_text(encoding="utf-8")) for p in guides],
+        ]
+    )
 
 
 class Waiting(Exception):
@@ -100,14 +116,12 @@ def main(argv=None):
                 ce=TYPES[: args.parents],
                 cf=CHANGES[: args.children],
                 revisions=args.revisions,
-                implementation=implementation("agent"),
+                implementation=skill_version(),
                 seed=secrets.token_hex(16),
             )
             freeze(manifest, encode(dict(config=cfg, roots=sources, held=held)))
         state = json.loads(manifest.read_bytes())
-        need(
-            state["config"]["implementation"] == implementation("agent"), "session version changed"
-        )
+        need(state["config"]["implementation"] == skill_version(), "session version changed")
         path = getattr(args, "reply", None)
         reply = json.loads(path.read_bytes()) if path else None
         need(not path or isinstance(reply, dict), "reply must be an object")

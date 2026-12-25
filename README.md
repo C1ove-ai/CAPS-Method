@@ -41,12 +41,24 @@ Use Python 3.10 or later from the repository root. Both versions use only the st
 
 | Version | Who coordinates the work | Start here |
 | --- | --- | --- |
-| **Agent** | A Skill guides agents in separate contexts. A local session validates each handoff. | [SKILL.md](skills/caps/SKILL.md) · [agent.py](agent.py) |
+| **Agent** | A Skill guides agents in separate contexts. A local session validates each handoff. | [caps-problem-setter](skills/caps-problem-setter/SKILL.md) · [agent.py](agent.py) |
 | **API** | Python sends role-specific prompts to an author and a reviewer through a Chat Completions compatible service. | [api.py](api.py) · [prompts](caps/prompts.py) |
 
 ### Agent version
 
-Load the [CAPS Skill](skills/caps/SKILL.md) in your agent host. Start a one-parent, one-child session with the built-in geometry problem.
+Start with [caps-problem-setter](skills/caps-problem-setter/SKILL.md), the Chinese-language Skill we use to author and verify problems. It includes our [sibling design process](skills/caps-problem-setter/references/sibling-generation.md), [admission records](skills/caps-problem-setter/references/run-record.md), [worked family](skills/caps-problem-setter/references/worked-family.md), [source-first checks](skills/caps-problem-setter/references/ce-preflight.md) and [matched controls](skills/caps-problem-setter/references/capability-pairs.md). Use it directly in an agent host. The optional [English session guide](skills/caps/SKILL.md) explains the local runner for ordinary CE and CF.
+
+The full Skill defaults to eight parents per source and eight children per admitted parent. The local trial starts with one of each. Pass `--parents 8 --children 8` for the full design. Run the original checks with `python -B -m unittest discover -s skills/caps-problem-setter/scripts`.
+
+**Try a complete family offline.** The [walkthrough](skills/caps/references/worked-family.md) follows a parent and a child through 15 handoffs, then shows how three deliberately flawed cases fail verification. The exercise uses scripted replies and the real admission checks.
+
+```sh
+python skills/caps/scripts/rehearse.py
+```
+
+For your own problems, follow the [handoff contract](skills/caps/references/handoffs.md), [design parents](skills/caps/references/expansion.md), [plan child edits](skills/caps/references/conditional-fuzzing.md) and [diagnose failed checks](skills/caps/references/verification.md). The [domain guide](skills/caps/references/domains.md) covers all five domains. Resume an existing session from the revision that created it.
+
+To use the runner, start a one-parent, one-child session with the built-in geometry problem.
 
 ```sh
 python agent.py init demo 1 --output runs/agent
