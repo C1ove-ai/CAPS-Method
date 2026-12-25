@@ -1,32 +1,38 @@
-# 专项能力配对模式
+# Matched capability pairs
 
-用户要求同一能力的阳性题、匹配控制题或见证选样实验时启用 `profile: capability-pair`。例子为「从 20 道训练源题各出一对信息充分性题」。每对直接来自一份根题，一侧考查指定捷径的失效，另一侧保留捷径的适用性。每对交两道独立题。该模式只处理 CE 和实验对照，不自动调用 CF、source-first 或训练。
+Select `profile: capability-pair` when a request calls for positive examples and matched controls for the same capability or an experiment in witness-based selection. A request might ask for one pair of information-sufficiency problems from each of 20 training sources. Both problems in a pair come directly from one root. The specified shortcut fails in the positive arm and remains valid in the control arm. Deliver two standalone problems per pair. This profile covers CE and research controls. It does not automatically start CF, source-first checks or training.
 
-## 从立项到交付
+## From selection to delivery
 
-1. 从许可的根划分选取原题，保存版本、ID、题面哈希和标准答案的验证途径。先登记操作的适用条件、正反例、数量、组内匹配项、每对可试的策略数、返修上限、筛查索引、评审和成本范围。不能把同根的两侧拆入不同分区。未验明的源题不构成对照来源。
-2. 写一张[整组设计卡](sibling-generation.md)，指定共同源推理、目标决策、捷径与修正的可执行规则、首次分歧、保护条件、改变的证据、各侧整答标准和一真一假探针。先构造两侧成立的数学证据，分别说明为何需要修正、为何捷径仍能提供有效证明。用 [freeze](../scripts/capability_pairs.py) 计算指纹并在写题前保存带版本的快照。源解可并行核对，两个版本策略的共享源解按一次记。
-3. 用同一个作者流程、相近篇幅和相同交付要求分别写两题及参考答。两题允许使用相同设定以控制变量。题面不引用另一题，不出现策略身份、正确结论或运营字段。冻结后修改题面或参考答须重新盲解及核验。更换操作或捷径另立设计，失败槽位和返修要记账。
-4. 各侧经独立上下文盲解，同一盲解者不能看到另一侧、设计或答案。两侧均验证自足性、参考答案和证明、完整盲解、同族重复及留出筛查。执行相同的两支策略，合并同源重复提交时保留引用。匿名乱序逐份评判整答，再读探针和检查归因。评审有分歧时单独裁决。按[工作记录](run-record.md)保留全文、指纹和原始判决，未测项不得填零。
-5. 对每个事前固定的策略对，先按源弱、源强、题弱、题强顺序计分。阳性侧须通过 G，整答 1101，隔离成立，弱支至少错一探针，强支两项正确。控制侧须通过 G，整答 1111，两支均正确回答两个探针，并有证据说明捷径适用。幸运猜中、评审缺失、其他失误及未找到见证都不能替代这一正面证据。两侧匹配项通过才计为一对。若允许多对策略，逐对核验，另查控制侧是否对其他已评策略产生正见证，并显式报告冲突。
-6. [assess](../scripts/capability_pairs.py) 汇总单策略对的判决。按下标记录两支的探针读数，字符串 10 依次表示真、假。binding 为 digest([计划指纹, 侧别, 题面, 参考答])。匹配成功和 CE 准入分开计。控制通过只说明对这对策略未区分，控制材料存入独立研究对照集，不并入正式 CE 池。训练消息不得含私人证据。报告两侧答案分布、长度差、未测和返修，实测难度和迁移另作实验。
+1. Choose a verified source from a permitted root split. Record its version, ID, question hash and how the reference answer can be checked. Before drafting, register the operation's applicability conditions, positive and negative examples, requested counts, matching criteria, strategy attempts per pair, revision limit, screening indexes, review scope and costs. Keep both arms in the same split. An unverified source cannot serve as the basis for a control.
+2. Prepare a [group design card](sibling-generation.md) with the shared source reasoning, target decision, executable shortcut and correction, first divergence, protected facts, changed evidence, complete grading criteria and one true and one false probe for each arm. Construct the mathematical evidence for both arms first. Explain why the correction is necessary in one and why the shortcut still constitutes a valid proof in the other. Use [freeze](../scripts/capability_pairs.py) to compute the fingerprint and save a versioned snapshot before drafting. Source verification may proceed in parallel. Count a shared source solution once.
+3. Use the same authoring process, similar lengths and identical output requirements for both questions and their references. A common setting can help control other variables. Each question must stand alone without revealing the other problem, strategy identities, answer or internal fields. Changes to a frozen question or reference require fresh blind solving and verification. A new operation or shortcut requires a new design. Count failed slots and revisions.
+4. Solve each arm blind in an independent context. Neither solver may see the other arm, the design or the answers. Check both questions for self-containment, correct references and proofs, complete blind solutions, family duplicates and holdout overlap. Run the same two strategies. Preserve references when deduplicating shared source submissions. Shuffle and grade complete submissions anonymously, then read the probes and check attribution. Resolve disputes separately. Preserve full text, fingerprints and initial decisions in the [run record](run-record.md). Leave untested items unscored.
+5. Score each predeclared strategy pair in source-shortcut, source-corrected, candidate-shortcut, candidate-corrected order. The **positive arm** must pass G, score `1101`, isolate the operation and show at least one shortcut probe error with both corrected probes right. The **control arm** must pass G, score `1111` and have both strategies answer both probes correctly. Supply affirmative evidence that the shortcut applies. A lucky guess, missing review, unrelated mistake or failure to find a witness cannot establish this. Count a pair only when both arms meet the matching criteria. If multiple strategy pairs are allowed, verify each separately. Report any conflict where another tested strategy pair produces a positive witness on the control.
+6. Use [assess](../scripts/capability_pairs.py) to summarize one strategy pair. Record probe readings by index. The string `10` means true then false. Bind the record with `binding = digest([frozen, arm, prompt, reference])`. Count successful matching separately from CE admission. A passing control demonstrates lack of discrimination for that strategy pair only. Store controls in a separate research set outside the CE pool. Keep private evidence out of training messages. Report answer distributions, length differences, untested cases and revisions by arm. Measure student difficulty and transfer in separate experiments.
 
-## 信息充分性示例
+## Example · Information sufficiency
 
-先读 [V3 批次设计与结构复核](pair-constraints.md)，将变量之间的约束与目标是否唯一分别记录。诊断不参与单题准入。
+First read [V3 batch design and structural checks](pair-constraints.md). Record constraints between variables separately from the uniqueness of the target. These diagnostics have no role in individual admission.
 
-固定合法状态集合、观察规则和所问属性。要求给出所有可能的结果和唯一性。判定充分需要证明所有可行补全给出同一结果。判定不充分至少给出两个满足全部观测的补全及不同结果。若题目要求完整集合，再证明无遗漏。探针可取一个可实现和一个不可实现的结果，从完整提交读取。两侧都要核实至少有一个可行状态。
+Fix the legal states, observation rule and requested property. Ask for every possible result and whether the result is unique. To establish sufficiency, show that all feasible completions yield the same result. To establish insufficiency, provide at least two completions satisfying every observation with different results. When the problem requests the full set, also prove completeness. Probe a feasible and an infeasible result and extract both observations from the complete submissions. Verify that each arm has at least one legal state.
 
-挑选两种方向，防止「有见证」和「无法确定」绑定。捷径可能把未知明细当作相同，遗漏一种可能结果。也可能忽略约束与抵消，错误地把明细的变化传到所求量。可通过固定取值范围、只改变一条关联关系或一个系数来构造对照。按同一套质量标准评审，检查标签与文风、长度、数值大小的关联。
+Use both directions of error so that a witness does not become synonymous with an indeterminate answer. A shortcut may silently treat unknown details as identical and miss a possible result. It may also ignore constraints or cancellation and wrongly infer that a change in details changes the target. Hold the value ranges fixed and vary one relationship or coefficient to construct a control. Apply the same quality standards throughout. Check for associations between labels and writing style, length or numerical magnitude.
 
-## 批次复核
+## Review the batch
 
-中文信息充分性配对在写题前执行[措辞复核](pair-wording.md)，初稿和交付版均记录相同指标。措辞分布用于安排及复查题面，不能替代数学验收。
+For Chinese information-sufficiency pairs, use the [wording audit](pair-wording.md) before drafting. Record the same metrics on the first draft and the delivered version. Wording distributions guide planning and review. Mathematical verification still applies.
 
-盲解格式只描述字段及类型，不放具体数值示例。若指令中意外带出目标值，保留首轮记录，将受影响的整份题单在新上下文重新盲解、匿名评分，用新回执替代该卷，计数按题号去重。
+Specify only field names and types in blind-solver instructions. Avoid example numbers that could disclose the target. If a target leaks, retain the initial record. Re-solve the entire affected set in fresh contexts, repeat anonymous grading and use the new receipts for that set. Deduplicate counts by question ID.
 
-扩量前对两侧分别统计唯一与非唯一、每题合法情形数、不同结果数、题面与解答长度。核对可能直接提示组别的措辞，特别是“任选、任意、任一、无论”等词。若出现单侧集中，优先换用不同叙述和对应关系，交叉安排取值数，另以新根测试。变更冻结题面仍须走完整核验。这些诊断不追溯更改已记录的单题准入。
+Before scaling up, report unique and nonunique outcomes, legal states per problem, distinct target values, question lengths and solution lengths for each arm. Check whether wording gives away the arm, especially the quantifiers in the original Chinese cue list. If a phrase concentrates in one arm, vary the narrative and correspondences, distribute value counts across groups and test on new roots. Changes to frozen wording still require full verification. Batch diagnostics do not retroactively change individual admissions.
 
-按[工作记录](run-record.md)复核匿名评分、合法状态、控制有效性与组间差异。
+Use the [run record](run-record.md) to review anonymous grades, legal states, control validity and differences between groups.
 
-在根目录运行 `python -B -X utf8 -m unittest discover -s skills/caps-problem-setter/scripts -p "test_*.py"`。脚本只核验记录结构、版本与逻辑，不代替盲解、语义审阅和数学验证。
+Run the following command from the repository root.
+
+```sh
+python -B -X utf8 -m unittest discover -s skills/caps-problem-setter/scripts -p "test_*.py"
+```
+
+These scripts verify record structure, versions and logic. Blind solutions, semantic review and mathematical verification remain separate checks.

@@ -1,16 +1,18 @@
-# V3 · 信息充分性配对中的约束和答案
+# V3 · Constraints and answers in information-sufficiency pairs
 
-仅用于专项信息充分性判断。保留 [V2 措辞复核](pair-wording.md) 和[原配对验收](capability-pairs.md)。下列统计指导批次设计和解释，不给单题加分、拒收或降低 G、E、J 要求。
+Apply this guide only to the information-sufficiency profile. Retain the [V2 wording audit](pair-wording.md) and [original pair criteria](capability-pairs.md). Use the statistics below to design and interpret batches. They never add points, disqualify an individual question or relax G, E or J.
 
-## 冻结前
+## Before freezing designs
 
-- 先说清要检查哪两个可变的原始输入 X、Y 和目标 f。按题意穷尽可行组合 S，再独立计算目标集合。两个边际各有至少两个值，且 S 等于其两个投影的笛卡尔积时记作 full，否则记作 linked。这里只谈组合可行性，不假设等概率。题面仅给一个变化因素时记作 single 单列。不要把结果、派生的固定量或人为编码的隐藏变量当成第二个输入。
-- 同一对中两侧用相同的变量定义。按源推理与适用条件设计改变，尽量让同类约束下既有唯一题也有不唯一题。可重排对应关系，使两个数值恰好抵消或产生不同结果。全组合下可利用真实的整批计量、并列档位、互补分配或上限，先核实各变量确实进入计算，并确认在相近规则下它们会影响结果。不得用无关变量、固定答案、显式暗示或没有证明的猜测填格。
-- 若 f 不变且受限集合是全组合的子集，全组合结果唯一必然推出受限结果唯一。此时单靠删除组合无法构造反向差异。可对内固定约束类型、改动一个合法的计量参数，或换用其他根分担缺失的格子。保留每对一条可执行捷径和对应的修正，在控制侧给出完整的适用证明。两侧可同为唯一或同为不唯一，仍须检查整答与探针。
-- 在写题前记录各侧输入含义、合法状态、唯一性、预期捷径结果、策略预算和分析范围。作者只拿去掉角色和答案的设计卡。比较两个版本时事先写明复用的根、改变的数学条件和策略。数学条件改动须新建计划及回执，不能当成原题同义改写。沿用旧版的一切盲解、匿名评分、成本及修订记录规则。
+- Identify the two original varying inputs X and Y and the target function f. Enumerate the feasible combinations S under the problem's rules, then calculate the set of target values independently. Each input must take at least two values. Label S `full` if it equals the Cartesian product of its two projections and `linked` otherwise. These labels describe feasibility and imply nothing about probability. Record problems with only one varying factor separately as `single`. Do not count the result, a fixed derived quantity or an artificial encoding of a hidden variable as a second input.
+- Define the inputs identically in both arms. Base edits on the source reasoning and applicability conditions. Aim for both unique and nonunique answers within each constraint type. A different correspondence can make values cancel exactly or yield distinct outcomes. For a full product, real mechanisms such as whole-batch billing, tied tiers, complementary allocations or caps may create a constant target. Check that each input genuinely enters the calculation and that a nearby rule would let it affect the outcome. Never fill an empty category with an irrelevant variable, a stipulated answer, an explicit hint or an unproved guess.
+- If f is unchanged and the restricted set is a subset of the full product, a unique target on the full product remains unique on the nonempty restricted set. Removing combinations alone cannot reverse this implication. Keep the constraint type fixed within a pair and change one valid measurement parameter, or use other roots to cover missing cases. Keep one executable shortcut and correction per pair and supply a complete proof of applicability on the control. Both arms may be unique or both nonunique. Still grade the entire answer and both probes.
+- Before writing, record input definitions, legal states, uniqueness, expected shortcut result, strategy budget and scope of analysis for each arm. Give the writer a card stripped of arm labels and answers. For version comparisons, specify the reused roots, changed mathematical conditions and strategies in advance. A mathematical change requires a new plan and receipts. Retain the existing rules for blind solving, anonymous grading, costs and revision history.
 
-## 复核
+## Audit
 
-使用 [pair_constraints.py](../scripts/pair_constraints.py) 的 diagnose，输入为 JSON 数组。每题有 code、arm、axes、states。两侧 arm 分别为 positive 和 control，axes 为一个或两个输入名，states 每行按顺序写输入值，最后一列是数值目标，分数用字符串。只写合法状态，每个输入元组一次。脚本检查形式和覆盖度，题意、枚举完整性由独立上下文另核。
+Pass a JSON array to `diagnose` in [pair_constraints.py](../scripts/pair_constraints.py). Each problem has `code`, `arm`, `axes` and `states`. The two arm values are `positive` and `control`. List one or two input names in `axes`. Each row of `states` lists input values in that order followed by the numeric target. Encode fractions as strings. Include only legal states and list each input tuple once. The script checks structure and coverage. Have an independent reviewer check the interpretation and completeness of the enumeration.
 
-按 linked、full、single 分别列唯一和不唯一题数，分侧及合计各报一次。用旧规则“有关联就猜唯一，全组合就猜不唯一”复核两输入题，报告命中数与分母。再看同类与跨类配对数、同结论题对、每题合法状态和不同结果数。检查有没有把偏差转移给题材、算式、取整写法或组别。小批次未覆盖的组合据实说明。保留必要的语义约束，不按诊断得分筛掉题目。比较时用事前固定的同一组根作分母，不能用新加的单因素题稀释旧偏差。
+For `linked`, `full` and `single`, report unique and nonunique counts by arm and overall. On two-input problems, evaluate the original rule that predicts uniqueness for linked inputs and nonuniqueness for a full product. Report hits and denominator. Also report pairs within and across constraint types, pairs with the same conclusion, legal states per problem and distinct results.
+
+Check whether a bias has shifted to subject matter, formula choice, rounding language or group membership. Report combinations absent from a small batch. Preserve necessary semantic constraints and avoid selecting problems by diagnostic scores. Compare versions on the same predeclared roots. Adding new single-factor tasks to the denominator would dilute earlier bias.

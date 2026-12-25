@@ -47,7 +47,7 @@ CE 保留源题中的一个推理步骤，并加入一项必须完成的新判�
 
 ### Agent 版
 
-直接加载我们实际使用的[出题 Skill（caps-problem-setter）](skills/caps-problem-setter/SKILL.md)。其中包含[同源多题设计](skills/caps-problem-setter/references/sibling-generation.md)、[准入台账](skills/caps-problem-setter/references/run-record.md)、[完整母子题实例](skills/caps-problem-setter/references/worked-family.md)、[源题双策略前置核验](skills/caps-problem-setter/references/ce-preflight.md)和[专项能力配对](skills/caps-problem-setter/references/capability-pairs.md)。普通 CE 和 CF 还可选用[本地运行器](skills/caps/SKILL.md)管理交接和回放。
+直接加载我们实际使用的[出题 Skill 英文版（caps-problem-setter）](skills/caps-problem-setter/SKILL.md)。其中包含[同源多题设计](skills/caps-problem-setter/references/sibling-generation.md)、[准入台账](skills/caps-problem-setter/references/run-record.md)、[完整母子题实例](skills/caps-problem-setter/references/worked-family.md)、[源题双策略前置核验](skills/caps-problem-setter/references/ce-preflight.md)和[专项能力配对](skills/caps-problem-setter/references/capability-pairs.md)。普通 CE 和 CF 还可选用[本地运行器](skills/caps/SKILL.md)管理交接和回放。
 
 原 Skill 整批默认每源 8 道母题，每道准入母题再派生 8 道子题。运行器的小规模示例默认一母一子，完整规模加 `--parents 8 --children 8`。原版检查器的测试命令为 `python -B -m unittest discover -s skills/caps-problem-setter/scripts`。
 

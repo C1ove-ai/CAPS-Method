@@ -1,21 +1,27 @@
-# 信息充分性配对的措辞复核
+# Audit wording in information-sufficiency pairs
 
-适用于专项能力配对中的中文信息充分性题。此流程指导写题和记录批次偏差。保持原题质量、见证、探针、策略次数、返修预算和匹配标准，不用以下诊断改写 G、E、J 或准入。默认 CE、CF 与其他领域沿用各自流程。
+Use this guide for Chinese-language questions in the matched information-sufficiency profile. Its purpose is to guide writing and record batch bias. Retain the existing requirements for quality, witnesses, probes, strategy attempts, revisions and matching. Wording diagnostics never change G, E, J or admission. Ordinary CE, CF and other domains follow their usual procedures.
 
-## 写题前
+## Before drafting
 
-1. 先冻结数学设计。比较两个版本时固定来源、假设、允许的状态及其关联、目标集合、捷径、修正、评分规则与探针。题面和参考解另起版本，重新取得全部回执。两版同根只在同一个划分使用。
-2. 按对确定一种真实记录方式。优先用可观察事实表达约束，例如“共用一份抽签记录”与“分别抽签，抽完放回”。需要说明两项可并存时要把可行性写清楚。避免一侧总用抽象的“可以自由组合”、另一侧总用故事解释。可换用排班表、发票、制度条款等。不得为平衡词频补充无关信息，也不得删掉对可行域有用的条件。
-3. 对内尽量保持同一叙述视角、开头、交付要求和语气，仅让必要的条件不同。跨对变化题材及句式。将“任一、任选、任意、无论”等有实际含义的自然用法安排在两侧共有的事实或问题中，交叉覆盖结果唯一和不唯一的题。其余题用具体的事件或规则表达相同语义。不得给某一组固定口头禅或刻意塞词。
-4. 作者只看去掉答案与评判字段的设计卡。读题自检时，暂时遮掉涉及计算的数值，比较是否单凭语气、句尾、模板便能猜出分组。检查特别集中或有歧义的表达，必要时在锁定前按同一设计修订。不得根据学生模型的测试结果反向筛题。
+1. Freeze the mathematical design first. For a wording comparison, keep the source, assumptions, legal states and relationships, target set, shortcut, correction, grading rules and probes fixed. Version the public text and reference separately and obtain fresh receipts. Keep both versions of the same root in one split.
+2. Choose a realistic form of record for each pair. Express constraints through observable facts where possible. One pair might contrast a shared record of a draw with separate draws with replacement. If two events may occur together, make that clear. Avoid always describing one arm abstractly as allowing free combinations while explaining the other through a story. Use schedules, invoices or written rules as appropriate. Never add irrelevant material to balance word counts or omit conditions that determine feasibility.
+3. Within each pair, keep the perspective, opening, requested output and tone as similar as possible. Vary only the necessary conditions. Across pairs, vary settings and syntax. Where they carry genuine meaning, use cues such as “any one,” “choose freely,” “arbitrary” and “regardless” in shared facts or questions across both arms and both uniqueness classes. Elsewhere use concrete events or rules to express the same meaning. Avoid habitual phrases tied to one arm and forced keyword insertion.
+4. Give the author a card without answer or judgment fields. During review, temporarily mask the numerical inputs. Check whether the tone, final sentence or template alone reveals the arm. Investigate concentrated or ambiguous wording and, if necessary, revise under the same design before freezing it. Never use student test results to select questions retrospectively.
 
-## 批次检查
+## Batch checks
 
-在作者交稿时和终验后均检查。使用 [pair_wording.py](../scripts/pair_wording.py) 的 diagnose，输入为每题一条的 JSON 数组，含 code、arm、prompt、values。arm 用 positive 和 control，values 为去重后的规范数值字符串列表。每根一对时默认 code 标识根，多对同源时还应传入一致的 root。只读取公开题面来提取措辞，无需向盲解或匿名评审透露词表。
+Run checks at author submission and after final review. Pass a JSON array with one record per question to `diagnose` in [pair_wording.py](../scripts/pair_wording.py). Include `code`, `arm`, `prompt` and `values`. Use `positive` or `control` for the arm and a deduplicated list of canonical numeric strings for `values`. When each root has one pair, `code` identifies the root by default. For multiple pairs from one source, include a consistent `root`. Extract wording features only from public questions. Keep the cue lists out of blind solving and anonymous grading.
 
-- 沿用首轮规则。出现“任选、任意、任一、无论”任一词时猜控制组及不唯一，未出现时猜阳性组及唯一。按题计一次，分组、分答案类别报告命中数，同时报告猜分组和猜唯一性。保留反向预测也可能有效的解释。禁止将此数值当作整答正确率。
-- 按脚本中事先固定的扩展词表再算一次，避免只替换近义词。列出每词分布。另取所有连续 2 至 4 个汉字的短语，按两类出现率差的绝对值列出最大项，按组别及唯一性分别检查。题意所需的词语可以有差异，结合原题判断。
-- 辅助检验按根留一。训练材料去掉待测根所有题，分两类计算每个短语的题级出现率。待测题中各短语的出现率差求和，正值猜对照或不唯一，负值猜阳性或唯一。单报平票和无法测试的数量。它只检验此种词频规则，不衡量真实学生难度。不要按此分数挑版本。
-- 发现单侧集中先定位具体题对，核对有无真实数学依据。复核合法情形、结果数与篇幅，作为描述性量，不要求机械等量。提交后的返修统一走原返修预算、重新绑定、隔离盲解与匿名整答评分。保留初稿分布和改稿依据。没有词语命中时也得查看扩展词表与短语。
+- **Original rule.** Use the four literal Chinese terms in `BASE` in the script. Any occurrence predicts control membership and a nonunique result. Absence predicts positive membership and a unique result. Count each question once. Report cue hits and the success of both predictions by arm and by answer class. A reversed prediction may also be informative. These figures do not measure whole-answer correctness.
+- **Expanded rule.** Repeat with the fixed `WIDE` list to detect simple synonym substitution. Report the distribution of each term. Extract contiguous runs of two to four Chinese characters and rank them by absolute difference in question-level prevalence between classes. Inspect arm and uniqueness separately. Return to the original problems to determine whether the meaning requires the observed wording.
+- **Leave one root out.** Exclude every problem from the held-out root. Compute the prevalence of each phrase in the remaining questions in each class. For each held-out question, sum the prevalence differences for the phrases present. A positive score predicts the control arm or a nonunique answer. A negative score predicts the positive arm or a unique answer. Count ties and untestable cases separately. This probes one frequency rule. It cannot establish student difficulty or justify choosing a version.
+- **Investigate concentration.** Locate the affected pairs and check for a mathematical reason. Review the legal cases, number of results and lengths descriptively without forcing equality. Apply the original revision budget, rebind changed versions and repeat isolated blind solving and anonymous whole-answer grading. Keep the initial distribution and reasons for changes. Check expanded terms and phrases even when none of the original cues occur.
 
-核查本地题对用 `python -B -X utf8 skills/caps-problem-setter/scripts/pair_wording.py tasks.json`。首版词表由观察 V1 后提出，后续批次属于定向优化。跨版本比较用相同词表，不能当作未见题泛化。
+Run the Chinese wording diagnostic on a local file from the repository root.
+
+```sh
+python -B -X utf8 skills/caps-problem-setter/scripts/pair_wording.py tasks.json
+```
+
+The original term list was proposed after inspecting V1. Later batches reflect targeted optimization. Compare versions with the same list and avoid claims about generalization to unseen problems. The English descriptions in this guide explain the checks. The script evaluates Chinese text with its original Chinese vocabulary.

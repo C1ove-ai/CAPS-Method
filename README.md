@@ -47,7 +47,7 @@ Use Python 3.10 or later from the repository root. Both versions use only the st
 
 ### Agent version
 
-Start with [caps-problem-setter](skills/caps-problem-setter/SKILL.md), the Chinese-language Skill we use to author and verify problems. It includes our [sibling design process](skills/caps-problem-setter/references/sibling-generation.md), [admission records](skills/caps-problem-setter/references/run-record.md), [worked family](skills/caps-problem-setter/references/worked-family.md), [source-first checks](skills/caps-problem-setter/references/ce-preflight.md) and [matched controls](skills/caps-problem-setter/references/capability-pairs.md). Use it directly in an agent host. The optional [English session guide](skills/caps/SKILL.md) explains the local runner for ordinary CE and CF.
+Start with [caps-problem-setter](skills/caps-problem-setter/SKILL.md), the English edition of the Skill we use to author and verify problems. It includes our [sibling design process](skills/caps-problem-setter/references/sibling-generation.md), [admission records](skills/caps-problem-setter/references/run-record.md), [worked family](skills/caps-problem-setter/references/worked-family.md), [source-first checks](skills/caps-problem-setter/references/ce-preflight.md) and [matched controls](skills/caps-problem-setter/references/capability-pairs.md). Use it directly in an agent host. The optional [English session guide](skills/caps/SKILL.md) explains the local runner for ordinary CE and CF.
 
 The full Skill defaults to eight parents per source and eight children per admitted parent. The local trial starts with one of each. Pass `--parents 8 --children 8` for the full design. Run the original checks with `python -B -m unittest discover -s skills/caps-problem-setter/scripts`.
 

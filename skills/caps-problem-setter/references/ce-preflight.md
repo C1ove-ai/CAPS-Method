@@ -1,19 +1,19 @@
-# 出题前核对两条策略
+# Check both strategies before drafting
 
-只在本次 CE 任务显式指定 `profile: source-first`，且根 ID、划分、公开源题 UTF-8 的 SHA-256 均与本次 scope 一致时启用。其余任务（含 CF）继续原流程。一个范围内更换题面会使原凭据失效，需停下重绑，不能自动退回普通出题绕过核验。
+Use this procedure only for CE tasks that explicitly select `profile: source-first` and whose root ID, split and SHA-256 digest of the public source text in UTF-8 match the declared `scope`. All other tasks, including CF, follow their usual procedure. A change to an in-scope question invalidates its evidence. Stop and bind the new version before continuing. Do not bypass the check by falling back to ordinary generation.
 
-## 写题前
+## Before writing the parent
 
-1. 固定范围、原题、额度及旧验收器。为所选操作写明原题证据、简化条件、捷径、修正规则、首次分歧、非目标不变量和学生必答项。选定一对策略后即占用一个名额。先规划并记录可观察的一正一负探针，不能为了新题需要补造源题未授权的前提。
-2. 两条策略各自执行原题，留下完整提交。执行同一核心判断在原题与变式中的定义，留存可复查的计算或条款证据。即使两答相同也核实捷径为何在该源成立。把匿名源题及两份提交交给隔离上下文检查正确性和依据，核对冻结的源题裁决。共用正确源解本身不能证明任意捷径有效。
-3. 在抽象案例上做一对对照。保持原简化条件时两规则都对；只改指定条件时，旧规则出错、修正规则仍对。对数字或有限集合可直接枚举，对证据题写明适用对象、量词和例外。先登记独立预期结果，再比对两支。小案例只用于设计，不能替代完整母题见证。未通过时按已有额度换设计，额度耗尽保留未产出名额。不能改分母或增加免费重试。
-4. 用 [可选检查器](../scripts/ce_preflight.py) 的 selected 判断作用范围。scope 是以根 ID 为键、以 [split, sha256] 为值的字典。authorize 核对计划、执行证据、独立核验的内容指纹，只签发 ready_to_draft。字段和验证示例见[单元测试](../scripts/test_ce_preflight.py)。检查器不负责判读自然语言。
-5. 只将冻结的能力卡交给写题 agent。要求新题自足、用新材料和参数。另由隔离上下文按卡执行弱强两支，检查首次分歧和探针是否与卡逐项相符。若题目实际在比较另一操作，按原判据拒绝，不得事后改名。质量盲解和匿名评分沿用主 Skill，先判整题与探针，再查看来源及操作隔离。争议独立裁决。卡片、回执、题面和提交按版本保存。
+1. Freeze the scope, source, budget and existing verifier. Record the evidence for the chosen operation in the original problem, the simplifying assumption, the shortcut, the correction, the first expected divergence, non-target invariants and required student outputs. Selecting one strategy pair uses one attempt. Plan and record one observable true probe and one observable false probe. Never add unsupported premises to the source to make the new design work.
+2. Execute both strategies on the source and save both complete submissions. Apply the same definition of the core decision to the source and the variant. Retain calculations or passages that a reviewer can check. Even when the answers coincide, establish why the shortcut works on this source. Give an isolated reviewer the anonymized source problem and both submissions. Verify correctness and justification against the frozen source judgment. A shared correct solution alone cannot establish the validity of an arbitrary shortcut.
+3. Construct two small control cases. With the simplifying condition intact, both rules must succeed. Change only the selected condition and require the shortcut to fail while the correction still succeeds. Enumerate finite or numeric cases directly when possible. For evidence tasks, specify the relevant objects, quantifiers and exceptions. Record an independent expected result before comparing the strategies. These cases guide design. The full parent still needs its own witness. Try another design only within the remaining budget. When the budget runs out, leave the slot unfilled and keep the original denominator.
+4. Use `selected` in the [optional checker](../scripts/ce_preflight.py) to determine scope. The `scope` dictionary maps each root ID to `[split, sha256]`. The `authorize` function checks the fingerprints of the plan, execution evidence and independent review. Its only authorization is `ready_to_draft`. The [tests](../scripts/test_ce_preflight.py) illustrate the fields and checks. The checker cannot assess natural-language claims.
+5. Give the writer only the frozen capability card. Require a self-contained question with new materials and parameters. Run both strategies in separate contexts and compare the first divergence and probes with the card. Reject a problem that actually tests a different operation. Preserve the original operation label. Use the main Skill for blind review and anonymous grading. Grade complete answers and probes before inspecting the source and isolation evidence. Resolve disputes independently. Keep versioned cards, receipts, questions and submissions.
 
-## 适用条件的核查示例
+## Examples of applicability checks
 
-- 数值计算要区分运算顺序、窗口成员和汇总规则，冻结实际改变的一项。两个公式只在特定输入成立时，要用原始参数验算。
-- 研究摘要区分“未显示关联”和“证明相等”，区分组内的报告与跨组的比较。无显著性结果不能擅自升级为等效性证据。
-- 合同材料逐项核对行为、信息、主体、量词与授权范围。需另行同意不等于已有授权。避免把信息例外转写成主体许可。
+- For numerical work, distinguish the order of operations, window membership and aggregation rule. Freeze the single change. When two formulas agree only for specific inputs, check them with the original parameters.
+- In study abstracts, distinguish a failure to observe an association from evidence of equality. Separate within-group findings from comparisons across groups. A nonsignificant result alone does not establish equivalence.
+- In a contract, check the action, information, parties, quantifiers and scope of permission clause by clause. A requirement for separate consent does not establish that consent was given. An exception about information does not automatically grant permission to a party.
 
-此模式不修改其他领域模板、方向数量、题型、工具预算、盲解要求、去重规则或 G/E/J。未明确指定范围时不加载此检查器。
+This profile leaves domain templates, direction counts, formats, tool budgets, blind review, duplicate screening and G/E/J unchanged. Load the checker only for an explicitly selected scope.

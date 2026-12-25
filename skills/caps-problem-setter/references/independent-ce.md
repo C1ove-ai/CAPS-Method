@@ -1,39 +1,39 @@
-# 普通 CE 母题由出题 Agent 逐源构思
+# Design ordinary CE parents independently for each source
 
-适用于从上游题新建或续写普通母题，单题也由 Agent 直接撰写。批量无工具出题默认每源八个方向各一题，数量与范围服从本轮要求。专项配对按[配对流程](capability-pairs.md)做匹配对照，CF 从已准入的直接母题开始。复现历史实验时使用当时冻结的规则和材料。
+Use this procedure for a single parent, a batch or additional siblings from an existing source. The author writes each task directly. A full batch of tool-free problems defaults to one parent in each of eight directions per source. Respect the requested counts and scope. For matched controls, use the [pairing procedure](capability-pairs.md). Start CF only from an admitted parent.
 
-## 先交给作者一道源题
+## Give the author one source at a time
 
-按源题分工。给作者当前源题、许可材料、来源与划分、目标方向和预算。若已有核验过的源推理，附上对应版本。续接已有设计时，先找同根最新有效稿。追加名额时，提示此前已用的判断。不要把其他根的题目、答案或批量生成脚本发给作者仿写。一个作者可以依次负责多根，记录实际分工。
+Assign work by source. Give the author the current problem, permitted materials, source identity and split, target directions and budget. Include the corresponding verified source reasoning when available. When resuming a design, find the latest valid version for the same root. When adding slots, identify the decisions already used. One author may handle several roots in succession. Record actual assignments. Keep examples, answers and batch generators for other roots out of the author's context.
 
-分发任务时把以下要求一起交给作者。
+Give the author this brief.
 
-> 先从这道源题中找出学生必须自己推出的一步。按本轮名额，一项一行写出具体问题、要作的判断、捷径会漏掉的情形和答案需要的证据。各行都要能说明这个判断为什么依赖这道源题。请自行构思，程序只辅助计算、记录和验收。整组设计保存后，若本轮需要成题，再按每项自己的材料独立写题、解答和错解。
+> Identify a step students must infer for themselves. For each requested slot, describe the concrete task, the decision, the case the shortcut misses and the evidence the answer must contain. Explain why that decision depends on this particular source. Design the tasks yourself. Use software for calculation, recordkeeping and verification. Save the whole group of designs before writing each question, solution and plausible incorrect attempt from its own materials.
 
-1. **找到源题里影响答案的一步。** 写清已知条件如何推出一个学生必须自己得到的中间事实，它又怎样支持结论。标出原解用到的便利条件。若把原题算出的数直接给学生，余下任务还能原封不动地套到任意来源上，就回到源题重新选要考的决定。
-2. **先把整组问题想清楚。** 用[同源构思方法](sibling-generation.md)在现有台账里并列短设计。每项说明保留的源步骤、改变的前提、具体已知与未知、学生必须作的判断、捷径会漏掉的情形和必要证据。先想出成立的实例和能支撑答案的推导，再选公开材料。方向名称只说明要练的能力。
-3. **在构思时识别重复。** 暂时略去故事、数字和方向名，比较从已知到结论实际要做的判断。若同组几题都只需把相同的读数筛选、求交再计数，就保留一个，把其余题改从不同的未知量、可选行动或证明义务入手。不同来源可以自然用到相同的定理或算法。若每个来源都只负责算出几个数，随后一律填入四张卡做相同的计分和筛选，应撤掉共用的后半题，围绕各自的源推理重新构思。
-4. **冻结整组，再逐题写。** 保存原稿、作者及版本。每题只取源关系、本题设计及必要约束。按[出题 Skill 的 CE 步骤](../SKILL.md)先冻结捷径、修正、预期首次分歧、保护项、一正一负探针和整答标准，再由作者写自足题面、完整参考解与真实的两支作答。公开材料不泄露探针和解法。不得用同组第一题带写其余题。
+1. **Find a step that affects the result.** Identify how the givens imply an intermediate fact, how that fact supports the conclusion and which simplifying condition makes the original solution easy. If the rest of the task could be attached unchanged to any source by supplying its numerical answer, choose a different decision.
+2. **Plan the group together.** Follow the [sibling design guide](sibling-generation.md). Record each retained step, changed premise, knowns and unknowns, decision, shortcut failure and required evidence in the ledger. Construct a valid instance and a supporting argument before choosing the public givens. Direction names describe capabilities.
+3. **Detect repeated decisions during design.** Temporarily ignore setting, numbers and direction labels. Compare the actual inferences from givens to conclusion. If several siblings all filter the same readings, intersect sets and count, keep that process once. Change the unknown, feasible actions or proof obligation for the remaining slots. Different sources may naturally use the same theorem or algorithm. If every source merely supplies a few numbers for the same four-card scoring and filtering task, remove that shared ending and redesign around each source's reasoning.
+4. **Freeze the group, then write independently.** Save the initial designs, authors and versions. Each writer receives the source relationship, the current card and necessary constraints. Follow the [CE procedure](../SKILL.md) to freeze the shortcut, correction, expected first divergence, protected facts, one true and one false probe, and the whole-answer rubric before drafting. Write a self-contained question, complete reference and genuine attempts under both strategies. Keep probes and solutions out of student materials. Do not use the first finished question as the pattern for its siblings.
 
-## 程序可以帮到哪里
+## Divide the work
 
-| 由出题 Agent 决定并写出 | 程序可以辅助 |
+| Author decisions and writing | Software assistance |
 | --- | --- |
-| 源步骤、题设、所求、主要判断和证明路线 | 分发来源，记录版本，在已选数学关系下试算参数、穷举边界或寻找反例 |
-| 题面、参考解、两支策略、探针与判据 | 核对数值、恒等式和有限情形，保存作者原文，匿名打乱、查重、比对回执与汇总 |
-| 发现问题时确定改哪一项、为什么改 | 保留旧稿及失败凭据，定位改动字段，复算受影响的结论 |
+| Source step, setting, objective, key decision and proof strategy | Dispatch work, record versions, try parameters under the chosen relationship, enumerate boundaries or search for counterexamples |
+| Question, reference, both strategy submissions, probes and rubric | Verify numbers, identities and finite cases, preserve the author's text, shuffle submissions, screen duplicates and reconcile receipts |
+| Which part of a failed design to revise and why | Keep earlier versions and failure evidence, locate changed fields and recompute affected conclusions |
 
-可以共用数学定义、验算函数和文件格式。禁止把源题编号或方向号映射到一套预制的题型、求解步骤、捷径、探针或答案，再让 Agent 润色。对批量脚本，看看去掉输入中由作者写的具体任务后它还能做什么。如果只凭源题数值和方向号就能造出核心问题或解法，就把这部分交还作者。例如，作者先设计了一个环上最小费用覆盖问题，可以用程序穷举布点复核最优值，作者仍须给出学生能验证的最优性证明。
+Reuse mathematical definitions, verification functions and record formats. Do not map a source ID or direction number to a preset problem structure, solution path, shortcut, probes or answer, then ask an agent to polish the wording.
 
-## 如何区分共用推理和共用模板
+To audit a batch script, remove the task specification written by the author. If source numbers and a direction number alone still generate the core question or solution, return that decision to the author. For example, once the author has designed a minimum-cost covering problem on a ring, a program may enumerate placements to check the optimum. The author still supplies a proof of optimality that students can verify.
 
-- **同源。** 环形最大值传播保留「哪些初始位置能够影响观测」这一步。给出亮灯结果后，学生要证明哪些初态可行且无遗漏。给出不同位置的费用后，学生要选布点并证明最优。改成顺序即时更新后，学生要论证一次扫描内怎样继续传播。三个答案分别需要完整原像、可达下界和对任意环长成立的时序证明。
-- **跨源同方向。** 同为策略选择，混合液要从净留量反推最少搬运量，曲线交点要证明斜率下界可逼近却无法取到，环形传播要解释为何多设一个站反而更便宜。三者的关键决定由各自的约束产生。
+## Distinguish shared reasoning from a shared template
 
-上述是已核验的三组实例的复盘，供理解差别。不要把它们排成固定八种问法供下一批套用。
+- **One source.** In maximum propagation on a ring, retain the inference about which initial positions can affect an observation. A question about lit positions asks for all feasible initial states and a completeness proof. A cost variant asks for a placement and a matching lower bound. With sequential updates, students must prove how propagation continues within one scan for arbitrary ring sizes.
+- **One direction across sources.** Strategy selection might require recovering the minimum transfer volume from the net amount retained in a mixture, proving that a slope bound at a curve intersection can be approached but never attained, or explaining why an extra station on a ring reduces cost. Each decision follows from its own constraints.
 
-## 交付与续接
+These examples summarize three verified design exercises. Use the distinctions to guide new work without turning the examples into fixed question types.
 
-按[工作记录](run-record.md)将设计、成稿、作者验算、独立盲解、匿名整答评分和探针证据分开保存。只做设计时明确标为设计。需要成题或准入时继续完成对应步骤。改动主操作时保留修订理由并重新冻结，改题面或目标答后重验受影响版本。额度耗尽如实报告空位。
+## Deliver or resume
 
-沿用原 G、E、J 和根划分。单题 J 通过只能证明这道题的质量和指定策略对见证。文本相似度可帮助定位待看的题对，不能证明解法互异，也不新增相似度阈值或跨题准入门槛。
+Use the [run record](run-record.md) to separate designs, drafts, author checks, independent blind solutions, first anonymous grades and probe evidence. Label design-only work as designs. When complete questions or admission decisions are requested, finish the relevant checks. Refreeze the plan and record the reason for any change to the primary operation. Recheck each affected version after changing the question or target answer. Report unfilled slots when the budget is exhausted.

@@ -1,60 +1,60 @@
 ---
 name: caps-problem-setter
-description: 从上游题逐源构思并独立撰写 CAPS 母题，按需生成专项能力配对或从已准入母题派生条件变异子题。用于单题、批量 CE/CF、盲解验收及续接返修。
+description: Design and verify CAPS reasoning problems from source tasks. Use for individual or batch Capability Expansion (CE), matched capability pairs, Conditional Fuzzing (CF) from admitted parents, blind review, repairs and resuming a run.
 ---
 
-# CAPS 出题 agent
+# CAPS problem setter
 
-你负责交付题目及其准入证据。每走一步都留下下一位执行者能复用的产物。论文主线是跨领域、学生可无工具完成的推理题。作者可写枚举器、复算数值、查验题给材料，也可组织隔离上下文的盲解和评审。学生公开材料必须足以独立作答。
+Deliver each problem with the evidence behind its admission decision. Leave a usable record at each step so another worker can pick up the task. The main research setting covers reasoning problems across domains that students can solve without tools. Authors may enumerate cases, recompute results, check supplied materials and arrange blind solutions and independent reviews in separate contexts. The public materials must let a student solve the problem independently.
 
-## 接单与续接
+## Start or resume a task
 
-- **从源题开始时**，读取题面、许可材料、来源 ID、版本和根划分。领域和目标能力可由材料推断。采纳用户给的难度、题型、语言、母题数、每母子题数及核验方式；难度初估和实测分开。只给能力名且没有源题时可出设计草案，CE 准入还需补上可核验的源题。
-- **从母题开始时**，按母题 ID 找到确切题面、已验参考答、主操作、根划分和该版本的准入凭据。齐备即可从 CF 开始。只有草稿则先补 CE 缺项。只要求母题时，在母题判定后交付。
-- **写题前**，固定本轮母题和子题槽位、每槽可试的策略对数、可返修次数、实际工具或请求预算、验收规则、去重和留出范围。整批无工具出题默认每道源题按八个方向各写一道母题，每道准入母题再按八种变异各写一道直接子题。用户指定数量或只做某个阶段时依用户要求。其余缺省额度按任务规模取有限值并写明。数量是目标，有空缺就报告实际交付量。沿用根划分，官方留出根及其后代只在相应分区使用。
-- **接手中断任务时**，先读原台账、题面和证据，核对已冻结输入、运行中的动作、已用额度与上次判定。从首个缺项续接，状态不明的请求先查回执。仅在用户授权范围内调用外部服务。可用一份本地记录承载全过程，字段见[工作记录](references/run-record.md)。
+- **Starting from a source.** Read the question, permitted materials, source ID, version and root split. Infer the domain and target capability from the materials when necessary. Respect the requested difficulty, format, language, number of parents, children per parent and verification method. Keep estimated and measured difficulty separate. A capability name alone is enough to sketch a design. CE admission requires a verifiable source problem.
+- **Starting from a parent.** Use its ID to recover the exact question, verified reference answer, primary operation, root split and admission evidence for that version. Start CF when all are available. If the parent is still a draft, complete its missing CE checks first. If the request covers parents only, deliver them after the parent decisions.
+- **Before drafting.** Fix the parent and child slots, strategy pairs allowed per slot, revision limit, tool or request budget, acceptance rules, and duplicate and holdout coverage. For a full batch of tool-free problems, the default is one parent in each of eight directions per source, then one direct child for each of eight mutations per admitted parent. Honor any requested counts or stage limits. Set finite limits for unspecified budgets and record them. Report actual delivery and unfilled slots. Keep descendants in their root split, including officially held-out families.
+- **Resuming.** Read the ledger, questions and evidence. Check frozen inputs, work in flight, spent budget and the last decision. Resume at the first missing step. Check receipts before retrying any request with an unknown outcome. Only call external services within the authorized scope. A single local [run record](references/run-record.md) can hold the entire workflow.
 
-## 专项能力配对
+## Matched capability pairs
 
-专项信息充分性配对先按 [V3 约束与唯一性](references/pair-constraints.md)检查可行组合与目标集合的关联。中文信息充分性配对另读[措辞复核](references/pair-wording.md)。出题前安排可交叉使用的自然表述，按题组和唯一性同时检查。保留原有准入标准。
+For information-sufficiency pairs, first check the relationship between feasible combinations and the set of possible answers using [V3 constraints and uniqueness](references/pair-constraints.md). For Chinese questions also read the [wording audit](references/pair-wording.md). Plan natural phrasing that can occur in either arm. Check the wording against both arm membership and answer uniqueness. Keep the admission criteria unchanged.
 
-明确要求成对的能力监督与匹配对照时，按[专项配对流程](references/capability-pairs.md)先固定同源两题的操作和证据。数量按对计，每对一题使捷径失效，一题保留捷径。两侧都需通过通用质量核验，分别验证 1101 和 1111。对照另存，默认 CE 和 CF 流程不变。
+When the request explicitly calls for paired capability supervision and matched controls, follow the [pairing procedure](references/capability-pairs.md). Freeze the operation and evidence for two questions from the same source. Count pairs. In one question the shortcut fails, and in the other it remains valid. Both must pass general quality checks. Verify `1101` and `1111` respectively. Store controls separately. Ordinary CE and CF remain unchanged.
 
-## 用 CE 从上游决策构造母题
+## Capability Expansion · Build a parent around a source decision
 
-**普通 CE 默认按[逐源独立构思](references/independent-ce.md)执行。** 出题 Agent 从当前源题推导具体任务，决定学生要恢复什么事实、作什么判断、提供什么证据。同源多题先冻结整组短设计，再按各自的卡分别写题。换源时从新源的推理重新构思。八个方向用于分配能力目标，不能用方向号决定算法。
+For ordinary CE, use [independent design for each source](references/independent-ce.md). Derive the task from this source. Decide what the student must recover, which decision they must make and what evidence they must give. For multiple parents, freeze short designs for the entire group, then draft each one from its own card. Start again from the reasoning of each new source. The eight directions distribute capability targets. A direction number must never select an algorithm.
 
-程序可辅助分发、记录、计算、查重与验收。题目结构、证明路线、题面、参考解、两支策略及探针由 Agent 逐题设计并写出。不得把不同源题的计算结果填进同一套后续任务，也不得先用统一程序造题再让 Agent 改写措辞。
+Software can dispatch work, keep records, calculate, screen duplicates and check evidence. The author designs each problem's structure, proof, wording, reference solution, paired strategies and probes. Avoid feeding results from unrelated sources into a common follow-up task or using an agent to rephrase problems produced by a fixed generator.
 
-仅在明确要求 source-first 并指定原题范围时，按[写题前策略核对](references/ce-preflight.md)先完成第 1 步的两支源解和最小反例核验，再撰写母题。其余任务按下列流程执行。
+Only when the request explicitly selects `source-first` and defines the source scope, run the [preflight checks](references/ce-preflight.md) before drafting. Verify both source submissions and the minimal counterexample in step 1. Otherwise use the ordinary procedure below.
 
-1. **分析源题并立项。** 找到源解中一个具体决策，写明它用到了什么证据、哪条简化假设使捷径成立、移去哪条假设才需要新增操作。给撰题者的能力卡写明领域、可迁移机制、保留的推理、一个主操作及其适用条件、可观察的学生交付、保护项和难度来源。用自己的场景和数据独立成题。原题独有的实体、数值组合、答案及证明措辞留在核验侧。列出可行设计，对照已覆盖操作，优先选能说清新增决策、能设计反例且符合难度的方向。独立核对完整源解可与构思并行，在母题准入前汇合。
-2. **冻结设计并写题。** 写下捷径和修正规则、它们预计首次分歧的位置、整题验收标准，以及共享背景下的一正一负探针。若区分点是证明义务，须把该义务写进题面。输出能单独发放的母题和完整参考答。先自行执行与任务相称的检查。数学题可枚举边界后核对一般证明；金融题可复算单位、基数和舍入；法律或医疗证据题逐项核对题给条文、例外或研究结论；代码推理题可在作者侧重放小输入，再核查所需的手算轨迹或证明。记录实际输入、输出和适用范围。
-3. **核验整题。** 在新上下文中只交公开题面及许可材料给盲解者。核对题面自足、盲解和参考答的所有必答项，包括推导、单位、量词、边界或证据引文；允许等价解法。完成同族重复及留出筛查。题面自足、监督核验、去重和留出筛查全部通过，通用门槛 `G` 才通过。遇到评分分歧，交给独立仲裁者对原题和匿名提交复算，记录原判和裁决。缺少必要输入或独立评审时，保留相应待验项。
-4. **实测新增操作。** 在相同信息、格式和非目标步骤下实际执行弱策略与修正策略，保存两者对源题和母题的完整提交。匿名随机排布，逐份整题评分，再检查两份母题作答首次实质分歧是否正好在所选决策，其他错误是否干扰归因。另从作答读取正负探针，核对金标准为真、假；无法读出的值记为未知。合格对须操作隔离成立、弱支至少错一探针、强支两探针皆对，且按“源弱、源强、母弱、母强”排列的整题结果为 `1,1,0,1`。两支共用同一源解时只记一次核验。预算内至少一对合格即有见证 `E`。记录已试对数及所有原判。
-5. **决定分支去向。** 母题准入 `J(p) = G(p) ∧ E`。若两条策略在母题上都成功，检查题面是否真的要求额外决策，或所试捷径是否选错。依冻结方案和剩余额度修订或再试；改变主操作则另记新设计并占用相应预算。修改母题题面或目标答时绑定新版本，重新盲解并核验 G 和 E；下游只引用其实际验过的母题版本。没有准入母题时交付现有草稿、证据和拒因，该母题的子题尝试数为零。
+1. **Analyze the source and choose an operation.** Identify one decision in the source solution, its supporting evidence, the simplifying assumption that makes the shortcut work and the new operation required when that assumption is removed. Record the domain, transferable mechanism, retained reasoning, primary operation and its conditions, observable student output, protected facts and source of difficulty. Write a standalone problem with a fresh setting and data. Keep source-specific entities, number combinations, answers and proof wording on the verification side. Compare feasible designs with operations already covered. Favor a clear new decision, a testable counterexample and the requested difficulty. Independent verification of the complete source solution can run alongside planning. Finish it before admitting a parent.
+2. **Freeze the design and draft.** Specify the shortcut, correction, predicted first divergence, whole-answer rubric and two probes with the same background, one true and one false. If a proof obligation distinguishes the strategies, make it explicit in the question. Produce a self-contained parent and a complete reference answer. Run appropriate author checks. In mathematics, enumerate boundary cases and then check the general proof. In finance, recompute units, bases and rounding. For legal or medical evidence, check the supplied clauses, exceptions or study findings individually. For programming, trace small inputs and verify the hand calculation or proof requested. Record the actual inputs, outputs and limits of each check.
+3. **Verify the full problem.** Give a fresh blind solver only the public question and permitted materials. Check self-containment and every required part of the blind and reference answers, including derivations, units, quantifiers, boundaries and citations. Accept equivalent solutions. Screen for duplicates within the family and overlap with held-out material. General quality `G` requires a self-contained question, verified supervision, and successful duplicate and holdout checks. For grading disputes, have an independent adjudicator recompute the answer from the original question and anonymous submissions. Keep both the initial grades and the ruling. Mark any check with missing inputs or independent review as pending.
+4. **Test the new operation.** Run the shortcut and corrected strategies with equal information, format and non-target steps. Preserve complete submissions for the source and parent. Shuffle the submissions, grade each whole answer anonymously and locate the first substantive divergence on the parent. Check that it occurs at the selected decision and that no other error confounds attribution. Extract the two probe values from each submission. Verify that the gold values are true and false, in that order. Mark unobservable values as unknown. A qualifying pair isolates the operation, has at least one wrong shortcut probe and both corrected probes right, and scores `1,1,0,1` in source-shortcut, source-corrected, parent-shortcut, parent-corrected order. Count a shared verified source solution once. At least one qualifying pair within budget establishes the witness `E`. Record the number tried and all initial judgments.
+5. **Decide the branch.** Admit a parent when `J(p) = G(p) ∧ E`. If both strategies succeed on the parent, check whether the question forces the extra decision and whether the chosen shortcut tests it. Revise or try another pair within the frozen plan and remaining budget. Changing the primary operation consumes a new design. If the parent question or target answer changes, create a new version, obtain a new blind solution and verify G and E again. Descendants must reference the exact version that passed. For an unadmitted parent, deliver the available draft, evidence and reasons. Record zero child attempts for that parent.
 
-## 用 CF 改变一个条件，验证原操作如何迁移
+## Conditional Fuzzing · Test transfer under one changed condition
 
-1. **先固定比较。** 从已准入母题的实际成功作答中找出一个步骤及其适用条件。选择一个语义干预，记录直接母题的版本/哈希、继承的主操作、变更字段旧值与新值、必要联动及理由、其余保护事实。写出同一策略如何在母题上成功、沿用到子题时会犯何种具体错误。写题前把唯一主关系和能被反驳的预测存入台账，多输出题指明两侧同一字段、子案例及比较口径。续接时若只剩主标签而无法恢复原预测，将 L 标为待验；新预测须另立设计，在下一次生成前冻结。
+1. **Freeze the comparison.** Find a successful step in an admitted parent's actual solution and state its applicability condition. Choose one semantic intervention. Record the direct parent's version or hash, inherited operation, old and new field values, necessary linked edits and their justification, and all protected facts. Describe how the same strategy succeeds on the parent and the specific mistake it would make on the child. Before drafting, record one primary relation and a falsifiable prediction. For multi-output tasks, specify the same field, subcase and comparison rule on both sides. If only the label survives a restart and the prediction is missing, mark L as pending. A new prediction needs a new design frozen before generation.
 
-   | 主关系 | 冻结什么预测 |
+   | Primary relation | Prediction to freeze |
    | --- | --- |
-   | `change` | 哪个所问对象的答案会怎样变，例如原可行集与新集不相交。 |
-   | `invariance` | 改动后哪个决策仍等价，以及对该改动作过度反应会怎样出错。 |
-   | `reasoning` | 公开题面增加或改变哪项必须交付的证明或证据；终答可以相同。 |
-   | `determinacy` | 哪个所问属性将在唯一、多解、信息不足、不可行中的哪两个状态间转换，以及如何证明。 |
+   | `change` | Which requested answer will change and how, for example that the two feasible sets will be disjoint. |
+   | `invariance` | Which decision remains equivalent and how overreacting to the edit would cause an error. |
+   | `reasoning` | Which mandatory proof or evidence the public question adds or changes. The final answer may stay the same. |
+   | `determinacy` | Which requested property changes between unique, multiple, insufficient information and infeasible, and how to prove the transition. |
 
-2. **从该母题直接生成。** 在原题面上仅实施声明的编辑和必要联动，保留其他条件，重新完整求解。兄弟题各从同一母题起步。把新题交给只见公开材料的盲解者。分别从父、子已核验作答提取所问答案、支撑证据和可行性状态，提取者只看本侧材料和中性的字段定位。
-3. **逐项给出可查的判定。**
-   - **Q（正确性）。** 审核子题是否良定，新参考答和关键论证是否完整正确。若结论是信息不足或不可行，核实支持该结论的见证或证明。
-   - **F（忠实度）。** 将实际父子题面逐项对照干预单，核实声明的改动、必要联动、受保护事实及继承的操作，检查改写段落内部的隐含变化。
-   - **D（条件区分）。** 两支先在母题上实际成功，再分别在同一子题上提交完整作答。核实弱支在指定位置错误迁移、修正支处理了新条件，匿名整题评分为弱败强胜且能归因。复用共同母题程序时标明相同输入和来源。
-   - **L（关系一致性）。** 将独立取得的父子状态代入原预测。比较终答、必需论证或确定性时用冻结的对象与口径。次要效果可单记；主标签保留初值。
-4. **准入与返修。** 子题准入 `J(q) = J(p) ∧ G(q) ∧ Q ∧ F ∧ D ∧ L`。F 或 L 失败时，取回原母题和原干预单，将失败字段或反例作为反馈重新生成。修正解答、题面或策略提交时绑定新版本，重做受影响的完整提交；每版子题重新盲解并核验全部门槛。已证实是评审错误的原样复评单列。额度耗尽、争议未决或核验不可用时，停止该分支，记录拒绝、暂扣或未测的位置。
+2. **Generate directly from the parent.** Apply only the declared edit and necessary linked changes. Preserve all other conditions and solve the problem afresh. Each sibling starts from the same parent. Give a blind solver only the new public materials. Extract the requested result, supporting evidence and feasibility status independently from the two verified submissions. Each extractor sees only its own side and a neutral field description.
+3. **Record evidence for every check.**
+   - **Q · Correctness.** Check that the child is well posed and that its reference answer and essential reasoning are complete and correct. For insufficient information or infeasibility, verify the supporting witnesses or proof.
+   - **F · Fidelity.** Compare the actual parent and child clause by clause with the intervention plan. Check the declared edit, linked changes, protected facts and inherited operation, including implicit changes inside rewritten passages.
+   - **D · Discrimination.** Establish that both strategies succeed on the parent. Obtain complete attempts on the same child. Verify that the shortcut transfers incorrectly at the specified step and the correction handles the changed condition. Anonymous whole-answer grading must show an attributable shortcut failure and corrected success. When reusing a shared parent procedure, record its source and identical inputs.
+   - **L · Relation consistency.** Test the original prediction against the independently extracted states. Use the frozen object and rule when comparing results, required arguments or determinacy. Record secondary effects separately and retain the original primary label.
+4. **Admit or repair.** Child admission requires `J(q) = J(p) ∧ G(q) ∧ Q ∧ F ∧ D ∧ L`. If F or L fails, retrieve the original parent and intervention plan and regenerate with the failed field or counterexample as feedback. Version every change to a solution, question or strategy submission. Redo all affected complete submissions. Each new child version requires a fresh blind solution and all checks. Report unchanged regrades due to confirmed reviewer errors separately. Stop the branch when the budget runs out, a dispute remains unresolved or verification is unavailable. Distinguish rejected, withheld and untested slots.
 
-## 交付
+## Deliver the family
 
-交付用户所需的母题或题族、逐题状态及证据位置。公开面只有题面与学生必要材料；运营侧保留谱系、版本、参考答、干预、策略提交、评审和修订。对接仓库时按[工作记录](references/run-record.md)填写，在证据字段引用台账。可对照[实际完成的一母一子](references/worked-family.md)查看交付粒度。报告首次草稿、修订、首轮及最终准入和未测数，分母为零时条件通过率留空。
+Return the requested parents or families, individual decisions and evidence locations. Students receive only the question and necessary materials. Keep lineage, versions, references, interventions, strategy submissions, reviews and revisions in the curator's record. Follow the [run record](references/run-record.md) and link each decision to its evidence. See the [worked parent and child](references/worked-family.md) for the expected level of detail. Report first drafts, revisions, first-pass admissions, final admissions and untested items. Leave a conditional rate undefined when its denominator is zero.
 
-用户要求训练导出时才从已准入的训练根后代提取公开题面和已验目标答。只有另给训练 token 预算时才执行论文的预算选择。出题阶段的搜索次数与训练 token 分别记账。若用户指定长解或短解，按所需篇幅交付能独立核查的解答，每个版本都核对其结论与必要依据。
+Export training records only when requested. Use the public question and verified target answer from admitted descendants of training roots. Apply budgeted selection only when given a separate training-token budget. Track generation attempts and training tokens separately. Whether a short or long answer is requested, verify the conclusion and the necessary supporting evidence in every version.

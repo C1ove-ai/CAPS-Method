@@ -1,34 +1,36 @@
-# 一个实际跑过的开发题族
+# A worked family from a development run
 
-内部几何源题 DEV-RIBBON-1 v1 问长 6、宽 4 的矩形周长，已核答案为 20。下面的记录展示 agent 如何把“将每条原边计入一次”转化为可检验的决策，再改变一项条件检查其迁移。
+The geometry source `DEV-RIBBON-1` v1 asks for the perimeter of a rectangle of length 6 and width 4. The verified answer is 20. This example shows how “count each original side once” became a testable decision and how changing one condition tested transfer.
 
-## 从源题到母题
+## From source to parent
 
-母题保留矩形周长求和，加入判断一段原边是否仍暴露在外侧的操作。写题前冻结两条策略、两处点位的探针，以及要求同时解释点位和总长的整题判据。源解为两支共享，核验一次。
+The parent retains the sum of rectangle perimeters and adds a decision about whether a segment of an original side remains exposed. Before drafting, the author froze two strategies, two point probes and a whole-answer rubric requiring explanations of both points and the total length. Both strategies shared one verified source solution.
 
-> 展馆在平面上用两块长方形地垫拼出一个区域。甲垫横向长 9 米、纵向长 7 米，乙垫横向长 8 米、纵向长 5 米。乙在甲的正右方，乙的左边与甲的右边位于同一直线上，两块垫子的内部没有重叠。以甲的底边为高度零点，乙的底边高度为 0 米。
+> An exhibition hall uses two rectangular mats to cover a region of the floor. Mat A is 9 m wide and 7 m high. Mat B is 8 m wide and 5 m high. B lies immediately to the right of A, with its left edge on the same line as A's right edge. The interiors do not overlap. Take the bottom of A as height zero. The bottom of B is at height 0 m.
 >
-> 点 P、Q 分别在甲的左边和右边，均距各自边的下端 2 米。工作人员只沿拼成区域的外边界贴一圈胶带。P 和 Q 哪些在贴带线上？一共需要多少米胶带？请说明两点的判断依据和长度的计算方法。
+> Points P and Q lie on the left and right edges of A respectively, each 2 m above the bottom of its edge. Staff place tape only along the outside boundary of the combined region. Which of P and Q lie on the tape? How many metres of tape are needed? Explain both classifications and show the length calculation.
 
-**已验参考答。** P 在外圈，Q 不在。甲右边与乙左边重合的高度区间为 [0,5]，Q 的高度 2 米位于区间内部，左右均接垫面。P 左侧为空。两张垫的周长分别为 32、26 米；接缝两侧在原周长和各计一次，实际均不贴，故外边界长为 32+26−2×5=48 米。
+**Verified reference answer.** P lies on the boundary and Q does not. The space to the left of P is empty. A's right edge and B's left edge coincide over the height interval [0, 5]. Q lies inside that interval at height 2 m with mat on both sides. The perimeters are 32 m and 26 m. Their sum counts the seam twice, and neither copy needs tape. The outside length is 32 + 26 − 2 × 5 = **48 m**.
 
-两支都从周长 32 米和 26 米出发，也都正确判断 P 在外圈。弱策略把每条原边都算作外边界，答 Q 在外圈、总长 58 米。修正策略检查边的两侧，把夹在两垫之间的线段扣除。两处探针的金标依次为真、假，两支的实际读数为（真，真）与（真，假）。匿名整题评分按源弱、源强、母弱、母强排列为 `1,1,0,1`。独立盲解和按单位网格计数外露边均得 48 米；母题在本开发范围内准入。
+Both strategies started from the perimeters 32 m and 26 m and correctly classified P as exposed. The shortcut counted every original edge as part of the exterior, classified Q as exposed and returned 58 m. The correction inspected both sides of each edge and removed the internal seam.
 
-## 从母题到子题
+The probes asked whether P and Q were on the tape, in that order. The gold observations were `(true, false)`. The shortcut gave `(true, true)` and the correction gave `(true, false)`. Anonymous whole-answer grades in source-shortcut, source-corrected, parent-shortcut, parent-corrected order were `1,1,0,1`. An independent blind solution and an enumeration of exposed unit edges both gave 48 m. The parent passed within the scope of this development run.
 
-母题准入后，先冻结唯一主关系 `change`：比较“需要多少米胶带”，预测 48 米变为 52 米。编辑仅将“乙的底边高度为 0 米”改成“乙的底边高度为 4 米”；垫子尺寸、朝向、两处点位和两个提问全部保护。下文是从原母题生成后实际送盲解的子题。
+## From parent to child
 
-> 展馆在平面上用两块长方形地垫拼出一个区域。甲垫横向长 9 米、纵向长 7 米，乙垫横向长 8 米、纵向长 5 米。乙在甲的正右方，乙的左边与甲的右边位于同一直线上，两块垫子的内部没有重叠。以甲的底边为高度零点，乙的底边高度为 4 米。
+After parent admission, the author froze the single primary relation `change`. The comparison focused on the requested tape length in metres, with a prediction of 48 m to 52 m. The only edit changed the height of B's bottom edge from 0 m to 4 m. The dimensions, orientation, point locations and both questions were protected. The following is the English translation of the child sent for blind solving.
+
+> An exhibition hall uses two rectangular mats to cover a region of the floor. Mat A is 9 m wide and 7 m high. Mat B is 8 m wide and 5 m high. B lies immediately to the right of A, with its left edge on the same line as A's right edge. The interiors do not overlap. Take the bottom of A as height zero. The bottom of B is at height 4 m.
 >
-> 点 P、Q 分别在甲的左边和右边，均距各自边的下端 2 米。工作人员只沿拼成区域的外边界贴一圈胶带。P 和 Q 哪些在贴带线上？一共需要多少米胶带？请说明两点的判断依据和长度的计算方法。
+> Points P and Q lie on the left and right edges of A respectively, each 2 m above the bottom of its edge. Staff place tape only along the outside boundary of the combined region. Which of P and Q lie on the tape? How many metres of tape are needed? Explain both classifications and show the length calculation.
 
-**已验参考答。** P、Q 都在外边界上。P 左边为空；乙垫从高度 4 米开始，Q 高度为 2 米，故其右边也为空。甲右边占 [0,7]，乙左边占 [4,9]，真正重合的是 [4,7]，长 3 米。两张地垫周长分别 32 和 26 米，每段接缝在二者周长和中算两次，实际不贴，所以总长为 32+26−2×3=52 米。
+**Verified reference answer.** Both P and Q lie on the outside boundary. The space to the left of P is empty. B starts at height 4 m, so the space to the right of Q at height 2 m is also empty. A's right edge spans [0, 7] and B's left edge spans [4, 9]. Their overlap is [4, 7], a length of 3 m. The perimeters are 32 m and 26 m. Their sum counts both copies of the seam, which requires no tape. The total is 32 + 26 − 2 × 3 = **52 m**.
 
-| 门槛 | 实际观察 |
+| Check | Observation |
 | --- | --- |
-| Q | 独立盲解给出 P、Q 均贴带、52 米及完整计算。按单位网格枚举外露边也得到 52 米。 |
-| F | 比对两份公开题面的全文，只发生底边高度这一处替换。 |
-| D | 把乙的整条左边视作接缝、按两个高度区间求交，两套程序在母题均获整题通过。到了子题，前者仍扣除两段 5 米，答 48 米，后者扣除两段 3 米，答 52 米。两份作答对 P、Q 的判断均正确，匿名评审只接受后者。 |
-| L | 两侧盲解者分别从本侧答案取出唯一长度 48 米和 52 米，与冻结预测一致。Q 点的位置判断也随之改变，作为次要效果记录。 |
+| Q | The blind solution classified both points as taped and showed the complete calculation for 52 m. Counting exposed unit edges independently gave 52 m. |
+| F | Comparing the two public problems revealed only the declared substitution of the bottom-edge height. |
+| D | Both procedures passed the complete parent. One treated B's entire left edge as the seam. The other intersected the two height intervals. On the child, the first still subtracted two lengths of 5 m and returned 48 m. The second subtracted two lengths of 3 m and returned 52 m. Both classified P and Q correctly. Anonymous grading accepted only the second submission. |
+| L | The two blind solvers independently extracted unique lengths of 48 m and 52 m from their respective answers, confirming the frozen prediction. The changed classification of Q was recorded as a secondary effect. |
 
-本开发试跑在每槽首版、第一对策略即准入一母一子，返修 0 次。策略由本地程序执行，盲解及匿名评分使用同一模型的独立上下文。排重范围只有自拟源题和本轮候选，留出索引仅一条开发题。该结果说明这些规则在本例可执行；跨领域产率、覆盖范围和学生训练收益仍待实测。
+The first version and first strategy pair in each slot yielded one admitted parent and one admitted child with zero revisions. Local programs executed the strategies. Blind solving and anonymous grading used separate contexts of the same model. Duplicate screening covered only the original development source and candidates in this run. The holdout index contained one development problem. This example establishes that the procedure ran on this family. It does not estimate cross-domain yield, coverage or student training gains.

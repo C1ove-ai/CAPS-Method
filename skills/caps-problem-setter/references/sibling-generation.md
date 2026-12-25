@@ -1,55 +1,55 @@
-# 同一上游题怎样写出不同的母题
+# Design distinct parents from one source
 
-在 [CE 第 1 步](../SKILL.md)开始构思。**先把整组学生各自要解决的问题写出来，再把每个问题独立写成题。** 多道母题可以共用源题中的一个关系。改变学生从哪一端接触这个关系、能看到什么、能采取什么行动、最后要交出什么证据。
+Start at [CE step 1](../SKILL.md). **Describe what students must solve across the group before drafting each problem independently.** Several parents may retain the same relationship. Vary the direction from which students approach it, what they can observe, the actions they can take and the evidence they must produce.
 
-## 1　找到可反复使用的推理
+## 1. Find a reusable inference
 
-写一行「题给事实 → 学生必须推出的中间事实 → 凭它作出的决定」。保留其中一段对答案有实际影响的推理。再写出原解为何简便，例如起点全知道、观测能一一对应、各对象独立、顺序固定、只需算一次。每个便利条件都可以成为新题的起点。
+Write one line connecting the givens to an intermediate fact students must derive and then to the decision it supports. Retain an inference that affects the answer. Identify what makes the original solution easy. The starting state may be fully known, the observations may have a one-to-one correspondence, objects may be independent, the order may be fixed or a single calculation may suffice. Each convenience suggests a possible starting point.
 
-例如每轮同时取自己与左右邻居的最大值。经过若干轮，某站的数由**初始时哪些站能影响它**决定。保留从更新规则还原这个范围的推理。给学生更新规则，把影响范围留给学生推。若原先把窗口和窗口中的最大值全给了，可以改为只提供部分时刻的读数。
+Suppose every station simultaneously takes the maximum of its own value and those of its left and right neighbors. After several rounds, the value at a station depends on **which initial stations can influence it**. Retain the reasoning needed to recover this range. Give students the update rule and have them infer the range. If the original task supplied all windows and their maxima, consider revealing readings at only a few times.
 
-## 2　为整组分配不同的未知量和决定
+## 2. Allocate different unknowns and decisions
 
-按本轮名额同时写短卡，先不写完整题干。默认八方向沿用表征与建模、证据充分性、策略选择与分解、约束组合、构造与反驳、错误诊断、条件更新、迁移与推广，数量和指定方向依用户要求。每个方向都要落到本题中的具体对象和动作上。用现有能力卡或台账即可，每个位置写一行。
+Write short cards for the requested slots together. Defer full question wording. The eight default directions are representation and modeling, evidence sufficiency, strategy selection and decomposition, constraint composition, construction and refutation, error diagnosis, conditional updates, and transfer and generalization. Honor the requested directions and counts. Tie each direction to a concrete object and action. Use one line per slot in the capability card or ledger.
 
 ```text
-保留哪一步 | 改动哪个前提 | 学生现在必须决定什么 | 原捷径会漏掉什么 | 答案必须给什么证据
+Retained step | Changed premise | Student decision | Case the shortcut misses | Required evidence
 ```
 
-先把一道题安排在一处关系上，下一道从尚未使用的已知与未知关系出发。若若干设想都写成「算出六个读数，按两个条件逐项筛选，取交集并计数」，即使条件各异，也只安排一次这样的过程。把其余设想中的某个已知量藏起来，或把一次计算改成需要学生自己选择的行动。按源材料选用或组合以下做法，避免机械地每行套一题。
+After assigning one problem to a relationship, start the next from an unused relationship between knowns and unknowns. If several designs all compute six readings, filter them by two conditions, intersect the results and count, use that process once even if the conditions differ. Hide a known quantity in another design or turn a calculation into a choice the student must make. Choose and combine the following possibilities as the source warrants.
 
-| 可以移动的部分 | 作者先构造什么 | 学生需要交什么 |
-|---|---|---|
-| 输入与观测 | 让多个合法起点产生相同观测，且至少两种起点对所问有不同影响 | 反推出全部可能结果，给出见证并证明无遗漏 |
-| 选择与成本 | 让两个可选动作在成本和作用范围上互有优劣，先做出一个方案及可达下界 | 选时机、位置或顺序，证明最优 |
-| 局部事实与整体命题 | 找到局部记录相同、整体结论不同的一对实例，再明确更小规模为何做不到 | 反驳断言，构造最小实例并证明最小性 |
-| 正确推导与错误步骤 | 做出正确推导，在关键推断处放入可由具体情形推翻的错误 | 定位第一处错误、给反例并推出正确结论 |
-| 原始信息与新增信息 | 让一条新事实沿某些依赖路径生效，同时保留不受影响的部分 | 指出哪些结论保持或翻转，重新计算并解释 |
-| 特例与一般规律 | 变换对象或适用范围，先做出规律成立与失效的边界 | 给出充要条件或一般公式并证明 |
+| What can vary | What the author constructs first | What students must deliver |
+| --- | --- | --- |
+| Inputs and observations | Multiple valid starting states with the same observations and at least two different effects on the target | Recover all possible results, exhibit witnesses and prove completeness |
+| Choices and costs | Two actions with trade-offs in cost and reach, a feasible plan and an attainable lower bound | Select a time, place or order and prove optimality |
+| Local facts and a global claim | A pair of instances with identical local records and different global conclusions, plus a reason smaller instances cannot work | Refute the claim, construct a smallest instance and prove minimality |
+| Correct reasoning and a flawed step | A valid derivation with a concrete counterexample to an error inserted at its decisive inference | Identify the first error, give the counterexample and derive the correct conclusion |
+| Original and new information | A fact that affects some dependency paths and leaves others intact | Identify the conclusions that hold or reverse, recompute them and explain |
+| A special case and a general rule | A change of object or scope with a known boundary between validity and failure | Prove a necessary and sufficient condition or a general formula |
 
-续写时先摘出已有母题解答中实际用过的判断和收尾方式，给剩余名额另找起点。若目标可绕过保留的推理，例如只靠因子配对就能完成一道本想用末位周期的题，改所求或可用信息，让这个推理影响结果。
+When extending a group, first list the decisions and final steps already used in the existing solutions. Find other starting points for the remaining slots. If students can bypass the intended inference, change the objective or available evidence. For instance, a problem intended to require a cycle of final digits may admit a solution by factor pairing alone.
 
-## 3　从答案必须提供的证据倒推材料
+## 3. Work backward from the required evidence
 
-1. **先做出能支撑结论的情形。** 先定对象全集、时间范围、允许的状态和例外。区分成立、明确不成立和尚未给出的事实。确定证明怎样覆盖全部情形，再选具体数值。最优题同时安排能达到的方案和排除更优方案的理由。诊断题先找到能让错误步骤失效的具体输入。
-2. **再决定公开哪些材料。** 反推题只给共同观测，保留所有合法补全。确需封闭的名单就写明「仅有这些」，指代、是否含本人、边界时刻和例外在题中说清。需要学生证明的内容写进所问，所需中间结论让学生自行推出。答案也只用题给事实和可推出的结论。
-3. **按各自的卡独立成题。** 保存整组短卡，按原 CE 流程逐题冻结策略和探针。向撰题者提供共同的源关系、本题卡及必要约束，不拿第一道成稿或答案作续写范文。单题公开面须自足。明确启用 source-first 时仍先按其适用范围完成源解核对。
-4. **材料不足时回到尚未使用的关系。** 在剩余额度内补设计，变动主操作时记录新版，耗尽就保留空位。每道母题直接继承同一上游来源及划分。仅改数字、名称或局部条件的要求可按用户指定的校准任务处理。CF 仍从已准入的直接母题开始。
+1. **Construct cases that support the conclusion.** Fix the universe of objects, time range, feasible states and exceptions. Distinguish established facts, explicitly false claims and missing information. Plan how the proof covers every case before picking concrete values. For optimization, provide both an attainable solution and an argument excluding better ones. For diagnosis, find a specific input that invalidates the faulty step.
+2. **Choose what to disclose.** For an inverse problem, give only the shared observations and retain every feasible completion. State explicitly when a list is exhaustive. Resolve references, inclusion of the subject, time boundaries and exceptions in the question. Ask explicitly for required proofs and leave intermediate conclusions for students to derive. Use only the givens and their consequences in the answer.
+3. **Draft each question from its own card.** Save all cards and freeze strategies and probes for each problem under the CE procedure. Give each writer the shared source relationship, their own card and necessary constraints. Keep the first finished problem and answer out of later assignments. Each public question must stand alone. If `source-first` applies, verify the source solutions within its declared scope first.
+4. **Return to unused relationships when evidence runs out.** Add designs within budget. Record a new version when the primary operation changes. Leave a slot empty when attempts are exhausted. Every parent directly inherits the same source and split. Requests to change only numbers, names or local conditions can be treated as explicit calibration tasks. CF still starts from an admitted direct parent.
 
-## 同一条传播规则怎样分出三道题
+## Three problems from a single propagation rule
 
-以下是试写过的三张设计卡的简写。三道都要自行算出传播范围，所求分别落在过去的起点、可以采取的行动和观测的局限上。
+These abbreviated design cards come from a drafting exercise. Each requires students to derive the range of influence. The three targets concern past starting conditions, available interventions and the limits of observation.
 
-| 题 | 改动的前提 | 学生要决定什么 | 原捷径会漏掉什么 | 作者据此安排的证据 |
-|---|---|---|---|---|
-| T2 | 只保留第二轮四站的读数 | 某站第一次出现 15 的所有时刻 | 16 同时或更早到达会盖住 15 | 留出能实现第 4 至 7 轮的起点和一次平局，要求证明也可能永不出现 |
-| T3 | 允许在两个时点花钱改变显示 | 为消除全部零，何时在哪些站干预最便宜 | 只买单次最便宜的动作会漏算传播距离 | 安排长 3、8、13 的缺口，分开给下界，另备总价 21 的可行方案 |
-| T5 | 记录保留了标签集合和次数，却丢失对应关系 | 前两轮记录能否确定第三轮还剩几种标签 | 只算一个排列无法判断全部相容排列 | 先造两个九站排列，前两轮记录一样、第三轮分别剩三种和两种，再排除更小的环 |
+| ID | Changed premise | Student decision | What the shortcut misses | Evidence built into the design |
+| --- | --- | --- | --- | --- |
+| T2 | Only readings at four stations after round 2 survive | All possible times at which a station first displays 15 | A 16 arriving earlier or simultaneously masks 15 | Starting states realizing rounds 4 through 7 and a tie, plus a proof that 15 may never appear |
+| T3 | Displays can be changed at a cost at two specified times | When and where to intervene to eliminate all zeros at minimum cost | Choosing the cheapest individual action ignores propagation distance | Gaps of lengths 3, 8 and 13, separate lower bounds and a feasible plan costing 21 |
+| T5 | Records preserve labels and counts but lose their correspondence | Whether the first two rounds determine the number of distinct labels left in round 3 | A single arrangement cannot settle all compatible cases | Two nine-station arrangements with the same first two records but three versus two labels in round 3, then an argument excluding smaller rings |
 
-同一思路也能用于规则题。C3把触发事件、名单覆盖和例外分别藏在收费卡片中，让学生设计询问策略。C5只公开三项事实的两两统计，让学生构造统计相同而适用结果不同的最小账本。两者都要弄清三项事实是否落在同一人身上。
+The same approach applies to rule-based problems. C3 hides the triggering event, list coverage and exception on separate fee cards. Students design a questioning strategy. C5 reveals only pairwise counts for three facts. Students must construct a smallest ledger with matching counts and different outcomes under the rule. Both require deciding whether all three facts apply to the same person.
 
-## 可直接交给撰题者的简短指令
+## Brief for the writer
 
-> 从给定源关系出发，先把本轮所有名额各用一行写成设计。每行写出学生要自己恢复的源步骤、改动的前提、必须作出的判断、旧捷径漏掉的情形、作答必须给出的证据。把已有设计用过的收尾方式留给它，后续从不同的已知与未知关系起笔。先构造完整情形和足以支持答案的证明，再选择公开材料。保存整组设计后，按各自设计独立写题与参考答。不要以第一道成题为其余题的范文。只交付本题需要的公开材料。
+> Write one design per slot using the given source relationship. Identify the step the student must recover, the premise that changes, the new decision, the case the shortcut misses and the evidence the answer must give. Let each existing design keep its ending. Approach the remaining slots through different relationships between knowns and unknowns. Construct complete cases and supporting proofs before choosing the public givens. Save the group, then write each question and reference independently. Do not use the first draft as the template for the others. Disclose only what the student needs for this problem.
 
-日常继续执行原有 G、E、J。实验中的混排分组、题对统计和通过标准仅用于这次研究。
+Keep the ordinary G, E and J checks. The experimental mixing of groups, pair statistics and study-specific thresholds apply only to that study.

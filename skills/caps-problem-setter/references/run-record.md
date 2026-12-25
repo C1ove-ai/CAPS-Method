@@ -1,41 +1,43 @@
-# 一个题族的工作记录
+# Run record for one problem family
 
-默认用 **Agent 版**。明确选用 **[API 版](../../../README.zh-CN.md)** 时，普通 CE/CF 通过根目录 `api.py` 调用。每个角色独立发送 system 与 user 两条消息。`calls.sqlite` 可追溯请求及回执，`records` 按槽位和版本保留判定。两版分别建账。模型评审、程序实测及人工复核按实际证据分开报告。
+Use the **Agent workflow** by default. When explicitly using the [API workflow](../../../README.md), run ordinary CE and CF through `api.py` at the repository root. Each role receives a fresh system message and user message. Trace requests and responses in `calls.sqlite`. The `records` directory holds decisions by slot and version. Maintain separate records for the two workflows. Identify which findings came from model review, program execution and human review.
 
-沿用现有批次的台账或给新题族分配记录。下表是工作时需要能找回的信息，可用带版本的文件路径、数据库键或内容哈希关联。每次冻结发生在依赖它的写题或评分之前。接手者应能根据这些记录辨认“原来预测了什么”和“实际发生了什么”。
+Continue the existing batch ledger or open a record for the new family. Use versioned paths, database keys or content hashes to link the evidence below. Freeze each entry before the drafting or grading step that depends on it. A new worker should be able to distinguish the original prediction from the observed outcome.
 
-| 何时写 | 写下什么 | 下一步使用条件 |
+| When | What to record | Condition for proceeding |
 | --- | --- | --- |
-| 接单 | 根 ID、版本/指纹、split、公开材料、题型和难度、数量、去重与留出索引、生成和返修上限、策略对搜索上限、已用量 | 先区分要交付草案、准入题还是训练记录。只有历史台账与本轮输入匹配时才续接。 |
-| 普通 CE 逐源构思 | 按[作者分工](independent-ce.md)在原台账中保存每根的共同推理与整组短设计。逐项记改变的前提、已知与未知、要作的判断、捷径遗漏和必需证据。注明作者、版本及修订理由，区分作者决定和程序复算。 | 冻结整组后，逐题只取该题卡、源关系和必要约束。续接时核对同根已冻结设计和已用判断。 |
-| CE 设计 | 能力卡、经核查的来源证据引用、捷径的适用假设、主操作、可观察的分歧、正负探针、非目标保护项、整题验收条件 | 源解尚在独立核验时可起草，先留空其验收回执。 |
-| [专项配对](capability-pairs.md) | 同一根版本、配对 ID、计划指纹、操作、两侧条件、保护项、捷径与修正、各侧探针与证明。分别绑定题面、参考答、匿名提交、盲解及判决。 | 逐侧记录 G/E/J，控制题另判捷径有效性，保留失败与未测。两侧通过且配平项成立才计入配对数。 |
-| CE 判定 | 母题 ID/版次、题面与目标答指纹、盲解、去重及留出结果、两策略的源/母提交和整题判决、探针金标和实际值、隔离证据、G/E/J | 只有该版本的母题准入后才冻结子题干预。 |
-| CF 设计 | 子题槽位、母题准入回执、旧值→新值、必要联动、保护项、主关系、指定字段/子案例、可执行或可裁决的预测、母题成功步骤及可能的迁移错误 | 每一版都从这个直接母题与冻结记录取输入。 |
-| CF 判定 | 子题新题面及目标答指纹、盲解、父子分别提取的状态、保护项实值、两策略对父子题的提交与判决、G/Q/F/D/L/J 及各自证据 | 有拒绝则记录具体字段、原文或反例，决定从哪一冻结点修订。 |
-| 中断/结束 | 本轮完成的动作、请求/工具与版本、剩余额度、在途回执、首判、修订/复判、当前状态及下一动作 | 未测、实质拒绝、技术暂扣和准入分别汇总。公共题面相同的返修按版本追踪。 |
+| Intake | Root ID, version or fingerprint, split, public materials, format, difficulty, counts, duplicate and holdout indexes, generation and revision limits, strategy-pair search limit and budget spent | Determine whether to deliver designs, admitted problems or training records. Resume only when the existing ledger matches the current inputs. |
+| Ordinary CE planning | Follow the [authoring procedure](independent-ce.md). Record the common inference for each root and the full set of short designs. Include each changed premise, knowns, unknowns, decision, shortcut failure and required evidence. Identify the author, version and revision reason. Separate author decisions from program checks. | Freeze the entire group. Give each writer only the current card, source relationship and necessary constraints. When resuming, check frozen designs and decisions already used for this root. |
+| CE design | Capability card, verified source evidence references, assumption supporting the shortcut, primary operation, observable divergence, positive and negative probes, protected facts outside the target and complete rubric | Drafting may overlap independent source verification. Leave the source approval field empty until verification finishes. |
+| [Matched pairs](capability-pairs.md) | Common root version, pair ID, plan fingerprint, operation, conditions in each arm, protected facts, shortcut, correction, probes and proofs. Bind each arm separately to its question, reference, anonymous attempts, blind solution and decisions. | Record G/E/J separately for each arm. Check shortcut validity in the control. Preserve failures and untested cases. Count the pair only when both arms and all matching criteria pass. |
+| CE decision | Parent ID and version, fingerprints of the question and target, blind solution, duplicate and holdout results, both strategies' source and parent submissions, whole-answer grades, gold and observed probe values, isolation evidence and G/E/J | Freeze a child intervention only after admitting this exact version of the parent. |
+| CF design | Child slot, parent admission receipt, old and new values, necessary linked edits, protected facts, primary relation, field or subcase, testable prediction, successful parent step and expected transfer error | Every version starts from this direct parent and the frozen plan. |
+| CF decision | Fingerprints of the new question and target, blind solution, separately extracted parent and child states, actual protected values, both strategies' submissions and grades on each side, G/Q/F/D/L/J and evidence for each | On rejection, identify the exact field, passage or counterexample. Choose the frozen point from which to revise. |
+| Interruption or completion | Actions completed, requests, tools and versions, remaining budget, outstanding responses, first judgments, revisions, regrades, current state and next action | Report untested cases, substantive rejections, technical holds and admissions separately. Track revisions by version even when the public text is unchanged. |
 
-参照[一次完整开发试出题](worked-family.md)，可以核对公开母子题、变更前冻结的预测、两套策略在两侧的实际作答和最终判定。
+The [worked development run](worked-family.md) shows both public questions, the prediction frozen before the edit, the behavior of both strategies and the final decisions.
 
-仅在启用 [source-first](ce-preflight.md) 的范围中，将两支源解、简化前提的证据、原条件对照、单项改变对照及核验指纹存于母题之前。计划指纹变化需重新核验，每次策略尝试均计入原上限。
+Only for roots in the [source-first scope](ce-preflight.md), save both source solutions, evidence for the simplifying premise, the original-condition control, the single-change control and verification fingerprints before drafting the parent. A changed plan fingerprint requires fresh verification. Count each strategy attempt against the original limit.
 
-## 怎样分发普通 CE 工作
+## Assign ordinary CE work
 
-给设计者当前根的材料和任务范围，给撰题者单题设计和已冻结的核验要求。只交付设计时，单列设计数量。要求完整母题时，分开记录成稿、作者验算、独立盲解、首判、返修和最终准入。匿名整答评分只给公开题和打乱的作答，探针复核另给问句，不给预期胜负。记录上下文是否隔离、哪些步骤共用同一模型或源解。保留旧版本，不把新判定写回旧题。
+Give the designer the current root materials and scope. Give the writer one design and its frozen verification requirements. Count design-only outputs separately. For complete parents, distinguish the draft, author checks, independent blind solution, first judgment, revisions and final admission.
 
-## 怎样派发旧提示词里的工作
+An anonymous grader receives only the public question and shuffled submissions. The probe reviewer also receives the probe statements. Neither sees the expected winner. Record whether contexts were isolated and which steps shared a model or source solution. Keep earlier versions intact and attach new judgments to their actual versions.
 
-[API 角色与字段](../../../caps/prompts.py)给出了公开版的角色和字段，下表保留原始工作分工。agent 可以用程序、材料核对或隔离的评审完成相应工作。为盲解者新建只含实际公开输入的上下文；在已读过答案的对话里切换角色不能产生盲解证据。评审记录实际所用模型、上下文或检查器及共享依赖。
+## Map the original roles to tasks
 
-| 原角色 | agent 的动作与返回物 |
+See the [API roles and fields](../../../caps/prompts.py) for the released interface. The table preserves the original division of work. An agent may use a program, check the materials directly or arrange an isolated review. Give the blind solver a fresh context containing only the public inputs. Switching roles in a conversation that has already seen the answer cannot establish blindness. Record the actual models, contexts, checkers and shared dependencies.
+
+| Original roles | Work and outputs |
 | --- | --- |
-| `analyse / source / ce / rank` | 私下核对源解和简化条件，提议多个可检验的新增决策，比较与既有方向的重叠。向撰题者发能力卡或已选设计，向核验者保留来源证据。 |
-| `parent / inherit` | 独立起草自足母题，检查是否保留可核查的源推理，以及新增义务是否真的写进题面。 |
-| `cf / rank / child / fidelity` | 比较干预方案，冻结所选方案，再逐字段写子题、做语义差异核查；保存候选、实际差异和淘汰原因。 |
-| `blind / state / quality / adjudicate / relation` | 盲解者仅收一侧公开题；状态提取仅收本侧题、作答和中性定位，不传标签、预测或另一侧答案。完整质量复核后再执行冻结关系；有争议另交原题及匿名作答重新判。 |
-| `pair / grade / probes / isolate` | 生成配对的真实提交；逐份匿名整题计分，再对照两支定位首次分歧。CE 另取正负探针。给评分者的输入不含预期胜负。 |
+| `analyse / source / ce / rank` | Verify the source solution and assumptions privately. Propose several testable decisions and compare them with existing directions. Send the capability card or selected design to the writer. Keep source evidence available for verification. |
+| `parent / inherit` | Independently draft a self-contained parent. Verify that the retained source inference remains necessary and that the question explicitly requests the new obligation. |
+| `cf / rank / child / fidelity` | Compare interventions and freeze the chosen plan. Draft the child field by field and review semantic differences. Record candidates, actual changes and reasons for rejection. |
+| `blind / state / quality / adjudicate / relation` | Give a blind solver one public problem. Give a state extractor only its own question, answer and neutral focus. Withhold labels, predictions and the opposite answer. Check full quality before testing the frozen relation. Resolve disputes with a separate review of the original question and anonymous submissions. |
+| `pair / grade / probes / isolate` | Produce genuine paired submissions. Grade each full answer anonymously, then identify the first divergence. For CE, also extract the two probe observations. Withhold the expected outcome from graders. |
 
-## 两个容易误收的情形
+## Two false positives to avoid
 
-- **母题答对了两个探针。** 论文的数学母题中，要求找出满足条件的全部位置。明确声称全部解只有 `{4}` 对位置 4、12 的两次判断都正确，但漏了 20。完整作答仍应判失败。正式盲解、操作隔离与准入需有各自的记录。
-- **子题可解但改错了条件。** 若冻结单只允许将“至少三份”改成“超过三份”，而稿件还把分母从“所有登记者”改成“实际出席者”，逐字标出这项未声明改动，F 记失败。即使参考答在新题面下正确也应退回；从原母题重写该字段，在剩余额度内对新版本重新盲解和验收。
+- **Both probes pass but the answer is incomplete.** A mathematics problem asks for all valid positions. An answer explicitly claiming that the complete set is `{4}` correctly classifies positions 4 and 12 but misses 20. Fail the whole answer. A single example that makes no completeness claim would leave the second observation unknown. Keep separate evidence for blind solving, isolation and admission.
+- **A solvable child changes the wrong condition.** The plan allows replacing “at least three” with “more than three.” The draft also changes the denominator from “all registrants” to “actual attendees.” Quote that undeclared change and fail F even if the new reference is correct. Return to the original parent, reapply the authorized edit and repeat blind solving and verification on the new version within the remaining budget.
