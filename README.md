@@ -3,7 +3,7 @@
 # CAPS
 
 **Capability-oriented Augmentation and Perturbation for Synthetic Supervision**
-
+Design for capability. Generate with purpose. Verify what each problem demands.
 **English**　<a href="README.zh-CN.md"><kbd> 🌐 简体中文 </kbd></a>　<a href="https://huggingface.co/datasets/jerogo/CAPS"><kbd> 🤗 Hugging Face · Dataset ↗ </kbd></a>
 
 </div>
