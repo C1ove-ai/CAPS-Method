@@ -16,9 +16,10 @@ We have applied CAPS to **finance, medical evidence, mathematics, law and progra
 
 Our development and validation work spans approximately **45,000 agent sessions**, **1,000+ agent runs**, **200,000 model API calls** and **8 billion tokens**. These totals describe the project as a whole. A single reproduction run can start with one source.
 
-> “Give someone a fish and you feed them for a day. Teach them to fish and you feed them for a lifetime.”
->
-> We expect individual datasets to become easier and cheaper to produce. We see lasting value in a rigorously tested method that researchers can use to keep generating high-quality data across domains.
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/quote-en-mobile.png">
+  <img width="860" src="assets/quote-en.png" alt="“Give someone a fish and you feed them for a day. Teach them to fish and you feed them for a lifetime.”   We expect individual datasets to become easier and cheaper to produce. We see lasting value in a rigorously tested method that researchers can use to keep generating high-quality data across domains.">
+</picture>
 
 This repository contains the method. Once we finish collecting the programming tasks and the remaining child problems, we plan to release **more than 20,000 synthetic examples** free of charge for research on Hugging Face. The linked dataset card tracks the release.
 
