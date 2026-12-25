@@ -10,7 +10,11 @@
 
 ## Why CAPS
 
-CAPS is a general method for generating training data across domains. We start with a problem a model can solve and ask which assumption makes the solution easy. We then build a family of problems that test when the same strategy works, when it fails, and what the solver must do differently.
+**CAPS is a general, capability-oriented framework for generating synthetic training data across domains.** Its central idea is to design problems around the reasoning capabilities we want models to acquire, and explicitly verify that each new problem requires the intended capability.
+
+CAPS builds structured families of problems through two complementary stages. **Capability Expansion (CE)** preserves essential reasoning from a source problem while introducing a new decision the solver must make. **Conditional Fuzzing (CF)** systematically varies individual conditions to explore the boundaries of the acquired reasoning strategy.
+
+Each generated problem undergoes independent verification for correctness and a controlled comparison between solving strategies. We verify that a previously successful shortcut fails precisely where the intended reasoning capability becomes necessary.
 
 We have applied CAPS to **finance, medical evidence, mathematics, law and programming**. In multiple domains we have completed the full cycle from upstream synthesis through verification and data preparation to downstream supervised fine-tuning (SFT) and evaluation. With SFT alone, we observed clear gains in pass@1 over the base model in finance, medical evidence, mathematics and law. We are still collecting programming problems. Post-training results for programming are pending.
 
