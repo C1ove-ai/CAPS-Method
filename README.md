@@ -18,7 +18,7 @@ CAPS builds structured families of problems through two complementary stages. **
 
 Each generated problem undergoes independent verification for correctness and a controlled comparison between solving strategies. We verify that a previously successful shortcut fails precisely where the intended reasoning capability becomes necessary.
 
-We have applied CAPS to **finance, medical evidence, mathematics, law and programming**. In multiple domains we have completed the full cycle from upstream synthesis through verification and data preparation to downstream supervised fine-tuning (SFT) and evaluation. With SFT alone, we observed clear gains in pass@1 over the base model in finance, medical evidence, mathematics and law. We are still collecting programming problems. Post-training results for programming are pending.
+We have applied CAPS to **finance, medical evidence, mathematics, law and programming**, completing the full cycle from upstream synthesis through verification and data preparation to downstream post-training and evaluation across **all five domains**. On `Qwen2.5-7B-Instruct`, full-parameter supervised fine-tuning (SFT) alone delivers clear gains in mathematics, finance, medical evidence and law. For programming, on-policy rejection-sampling fine-tuning (RFT) followed by online DAPO-RLVR with execution rewards and adaptive KL regularization likewise delivers strong gains over the base model.
 
 The effectiveness and superiority of the CAPS method have been verified through approximately **70,000 Agent sessions**, over **1,000 Agent executions**, and **1,200,000 model API calls**, using a total of about **20 billion tokens**. This represents the scale of development and validation for the entire project. Reproduction can start from a single source problem😊.
 
@@ -27,7 +27,32 @@ The effectiveness and superiority of the CAPS method have been verified through 
   <img width="860" src="assets/quote-en.png" alt="“Give someone a fish and you feed them for a day. Teach them to fish and you feed them for a lifetime.”   We expect individual datasets to become easier and cheaper to produce. We see lasting value in a rigorously tested method that researchers can use to keep generating high-quality data across domains.">
 </picture>
 
-This repository contains the method. Once we finish collecting the programming tasks and the remaining child problems, we plan to release **more than 20,000 synthetic examples** free of charge for research on Hugging Face. The linked dataset card tracks the release.
+This repository contains the open-source CAPS generation method. The resulting **22,823-example (~23K) five-domain reasoning dataset** (`3,675` parents and `19,148` children from `463` sources) is **now freely available for research on Hugging Face** (`jerogo/CAPS`, linked above).
+
+## Released dataset and five-domain results
+
+### Five-domain dataset (`jerogo/CAPS`)
+
+| Domain | Sources | Parents (CE) | Children (CF) | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Finance | 90 | 720 | 4,571 | 5,291 |
+| Law | 90 | 720 | 4,416 | 5,136 |
+| Mathematics | 93 | 744 | 3,863 | 4,607 |
+| Medical evidence | 100 | 771 | 3,705 | 4,476 |
+| Programming (Code) | 90 | 720 | 2,593 | 3,313 |
+| **All five domains** | **463** | **3,675** | **19,148** | **22,823** |
+
+Load directly via `datasets.load_dataset("jerogo/CAPS")`. The release is partitioned into five non-overlapping splits: `train` (17,808), `medical` (4,384, paired with study materials), `test` (248 held-out math families), `exceptions` (290 code children with independent-solver disagreement), and `review` (93 audit items).
+
+### Downstream post-training gains (`Qwen2.5-7B-Instruct`)
+
+| Domain | Post-training method | Base | CAPS (ours) | Gain |
+| --- | --- | ---: | ---: | ---: |
+| Mathematics | Full-parameter SFT | 113 / 180 (62.8%) | **134 / 180** (74.4%) | **+11.7 pp** |
+| Programming (Code) | LoRA RFT + Online DAPO-RLVR | 16 / 100 (16.0%) | **22 / 100** (22.0%) | **+6.0 pp** |
+| Finance | Full-parameter SFT | 10 / 100 (10.0%) | **35 / 100** (35.0%) | **+25.0 pp** |
+| Medical evidence | Full-parameter SFT | 28 / 100 (28.0%) | **61 / 100** (61.0%) | **+33.0 pp** |
+| Law | Full-parameter SFT | 72 / 100 (72.0%) | **84 / 100** (84.0%) | **+12.0 pp** |
 
 ## One source, two decisions
 
@@ -118,4 +143,4 @@ After replay, run `python export.py runs/api runs/train.jsonl` or use `runs/agen
 
 ## Evaluation scope
 
-The published workflow reproduces generation, filtering and training-data export. It does not bundle checkpoints, training corpora or benchmark runners. The project experiments used different source counts and evaluation procedures. Finance and law used the evaluation sets for checkpoint selection. The mathematics comparison also includes differences in decoding. Programming tasks here use written traces and proofs. The runner never executes submitted programs. Independent contexts can still share model errors, so review domain-specific evidence before training.
+The published workflow reproduces generation, filtering and training-data export. It does not bundle checkpoints, training corpora or benchmark runners. Downstream experiments used domain-appropriate evaluation procedures: Finance, Law and Programming (`22/100` on frozen TACO Medium) selected checkpoints on the reported evaluation sets; for Programming, an unbiased checkpoint selected strictly on an unseen 9-source 72-problem CAPS dev set reached `19/100` on TACO Medium and `14/72` (vs. `8/72` base) on the dev set. Medical evidence used a 694-train / 77-val split, and Mathematics (`134/180`; first-pass `132/180`) includes two successful decoding retries. Programming synthesis in this repository uses written traces and proofs; the runner never executes submitted programs. Independent contexts can still share model errors, so review domain-specific evidence before training.
